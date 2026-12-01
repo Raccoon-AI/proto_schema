@@ -96,6 +96,10 @@ message Job {
   // container in a photo is file_reports[].container_name.
   optional uint64 container_group_id = 60 [json_name = "container_group_id"];
   optional WeightSource weight_source = 62 [json_name = "weight_source"]; // unset when weight_kg is
+  // The container the job collects, and which containers of the group it services.
+  // Unset scope: derived from the job type.
+  optional uint64 container_id = 63 [json_name = "container_id"];
+  optional JobContainerScope container_scope = 64 [json_name = "container_scope"];
 }
 
 message JobCreate {
@@ -122,6 +126,9 @@ message JobCreate {
   optional uint64 pickup_location_group_id = 22 [json_name = "pickup_location_group_id"];
   // Containers the job covers (the dispatcher's «Кол-во контейнеров»).
   optional uint32 number_of_containers = 23 [json_name = "number_of_containers"];
+  // The container to collect (SPECIFIC scope) and which containers of the group the job services.
+  optional uint64 container_id = 24 [json_name = "container_id"];
+  optional JobContainerScope container_scope = 25 [json_name = "container_scope"];
 }
 
 message JobUpdate {
@@ -158,6 +165,8 @@ message JobUpdate {
   optional uint64 container_group_id = 34 [json_name = "container_group_id"];
   // Containers the job covers.
   optional uint32 number_of_containers = 35 [json_name = "number_of_containers"];
+  optional uint64 container_id = 36 [json_name = "container_id"];
+  optional JobContainerScope container_scope = 37 [json_name = "container_scope"];
 }
 
 message JobList {
