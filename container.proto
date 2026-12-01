@@ -89,8 +89,7 @@ message Container {
   // Unset when confirmed by the system.
   optional UserRef confirmed_by = 16 [json_name = "confirmed_by"];
   // Created because a driver's photo or report named an unknown number. Such a
-  // container, while unconfirmed, is removed once it has no live event and no
-  // container group.
+  // container, while unconfirmed, is removed once it has no live event.
   optional bool created_from_report = 17 [json_name = "created_from_report"];
 
   required google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];

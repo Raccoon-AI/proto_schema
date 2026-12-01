@@ -165,6 +165,8 @@ message JobUpdate {
   optional uint64 container_group_id = 34 [json_name = "container_group_id"];
   // Containers the job covers.
   optional uint32 number_of_containers = 35 [json_name = "number_of_containers"];
+  // The container the job collects; pairs with the SPECIFIC scope. Moving the
+  // scope off SPECIFIC without a container_id clears the stored container.
   optional uint64 container_id = 36 [json_name = "container_id"];
   optional JobContainerScope container_scope = 37 [json_name = "container_scope"];
 }
