@@ -129,6 +129,10 @@ message PickupLocationGroup {
   // Distinct pickup locations of container_groups, without their own
   // container_groups. Set by GetPickupLocationGroupById only.
   repeated PickupLocation pickup_locations = 8 [json_name = "pickup_locations"];
+  // Where the group's waste is taken: a depot, disposal site, sorting complex, processing plant or transfer station
+  // of the owner's holding (ListPickupLocationGroupDestinations). The daily generator's route unloads there; unset (or
+  // archived) = the default truck's depot.
+  optional uint64 destination_location_id = 9 [json_name = "destination_location_id"];
 }
 
 message PickupLocationGroupCreate {
@@ -136,6 +140,7 @@ message PickupLocationGroupCreate {
   optional uint64 owner_organization_id = 4 [json_name = "owner_organization_id"];
   optional uint64 default_truck_id = 5 [json_name = "default_truck_id"];
   optional string auto_generate_time = 6 [json_name = "auto_generate_time"]; // "HH:MM"; unset = off
+  optional uint64 destination_location_id = 7 [json_name = "destination_location_id"]; // unset = none
 }
 
 message PickupLocationGroupList {
@@ -149,4 +154,6 @@ message PickupLocationGroupUpdate {
   optional uint64 owner_organization_id = 4 [json_name = "owner_organization_id"];
   optional uint64 default_truck_id = 5 [json_name = "default_truck_id"];
   optional string auto_generate_time = 6 [json_name = "auto_generate_time"]; // "HH:MM"; "" turns it off
+  // Unset leaves it, 0 clears it. A move to another holding must clear it or pick one there.
+  optional uint64 destination_location_id = 7 [json_name = "destination_location_id"];
 }

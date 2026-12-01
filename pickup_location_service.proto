@@ -6,6 +6,7 @@ import "file_upload.proto";
 import "general.proto";
 import "google/protobuf/timestamp.proto";
 import "job.proto";
+import "location.proto";
 import "pickup_location.proto";
 
 option go_package = "./pb";
@@ -124,6 +125,11 @@ message PickupLocationGroupJobsPreview {
   repeated JobStop taken = 2 [json_name = "taken"];
 }
 
+// The locations a route group of owner_organization_id may take as its destination.
+message PickupLocationGroupDestinationsRequest {
+  required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
+}
+
 // Replace-set: omitted contracts are unbound. BY_NORM contracts only — the
 // owner binding, pickup_location.contract_id, is not touched here.
 message SetPickupLocationContractsRequest {
@@ -155,6 +161,9 @@ service PickupLocationService {
   rpc UpdatePickupLocationGroup(PickupLocationGroupUpdate) returns (PickupLocationGroup) {}
   rpc DeletePickupLocationGroup(PickupLocationGroupRequest) returns (MessageResponse) {}
   rpc PreviewPickupLocationGroupJobs(PreviewPickupLocationGroupJobsRequest) returns (PickupLocationGroupJobsPreview) {}
+  // Depots, disposal sites, sorting complexes, processing plants and transfer stations of every organization in the
+  // owner's holding, archived ones too (a group may still point at one). Needs edit on the owner's route groups.
+  rpc ListPickupLocationGroupDestinations(PickupLocationGroupDestinationsRequest) returns (LocationList) {}
 
   rpc BindContainerGroupsToPickupLocationGroup(BindContainerGroupsRequest) returns (MessageResponse) {}
   rpc UnbindContainerGroupFromPickupLocationGroup(RemoveContainerGroupRequest) returns (MessageResponse) {}

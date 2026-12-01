@@ -21,6 +21,7 @@
   "contract_id": "Договор",
   "date": "Дата",
   "depot_id": "База",
+  "destination_location_id": "Пункт назначения",
   "disabled_job_types": "Типы работ",
   "disposal_site_id": "Полигон",
   "driver_id": "Водитель",
