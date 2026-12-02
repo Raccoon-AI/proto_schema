@@ -21,6 +21,7 @@
   "contract_id": "Шарт",
   "date": "Күні",
   "depot_id": "База",
+  "destination_location_id": "Баратын орны",
   "disabled_job_types": "Жұмыс түрлері",
   "disposal_site_id": "Полигон",
   "driver_id": "Жүргізуші",
