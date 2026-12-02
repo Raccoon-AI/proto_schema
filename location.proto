@@ -71,4 +71,7 @@ message LocationListRequest {
   repeated uint64 owner_organization_ids = 1 [json_name = "owner_organization_ids"];
   repeated LocationType types = 2 [json_name = "types"];
   optional ListFilter list_filter = 3 [json_name = "list_filter"];
+  // ListDestinationLocations: also every organization of the owners' holdings (a route group's destination is any
+  // of its holding's). Checked as view of the owners' locations only, not the route-stop fallback.
+  optional bool include_holding = 4 [json_name = "include_holding"];
 }
