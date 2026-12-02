@@ -91,6 +91,7 @@
   "valid_from": "Басталуы",
   "valid_to": "Аяқталуы",
   "rules": "Кесте",
+  "schedule_id": "Кесте",
   "schedule": "Кесте",
   "status": "Мәртебе",
   "pickup_location_type_id": "Шығару нүктесінің түрі",
