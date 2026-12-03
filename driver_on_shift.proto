@@ -18,6 +18,8 @@ message DriverOnShiftEventIn {
 }
 
 message DriverOnShift {
+  // Were force_complete_reason / force_complete_explanation, replaced by force_complete_incident.
+  reserved 29, 30;
   required uint64 id = 1 [json_name = "id"];
   required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
   required uint64 author_id = 3 [json_name = "author_id"];
@@ -50,6 +52,12 @@ message DriverOnShift {
   // Set only by ForceCompleteDriverOnShift: the incident that ended the shift
   // ahead of its work (a shift-level type, with the dispatcher's explanation).
   optional DriverIncident force_complete_incident = 31 [json_name = "force_complete_incident"];
+  // tw_start_at / tw_end_at are the window as planned. expected_* is where the window
+  // now is because the truck is still out on an earlier shift: the ETA updater moves it
+  // while that shift runs late. Unset while the plan holds; cleared when the window is
+  // edited. Set only by the server, and only on planned (NOT_APPROVED) shifts.
+  optional google.protobuf.Timestamp expected_start_at = 33 [json_name = "expected_start_at"];
+  optional google.protobuf.Timestamp expected_end_at = 34 [json_name = "expected_end_at"];
 
   required google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];
   optional google.protobuf.Timestamp updated_at = 102 [json_name = "updated_at"];
