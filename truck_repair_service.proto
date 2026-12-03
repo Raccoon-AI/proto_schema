@@ -18,7 +18,7 @@ service TruckRepairService {
 
 message TruckRepairListRequest {
   required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
-  // Repairs that overlap the range: started before `to`, not ended before `from`.
+  // Repairs that overlap the range: started by `to`, not ended before `from` (both bounds inclusive).
   optional DateTimeFilter datetime_filter = 2 [json_name = "datetime_filter"];
   // true: open repairs (no end_at), false: ended ones, unset: both.
   optional bool open = 3 [json_name = "open"];
