@@ -1,5 +1,6 @@
 syntax = "proto2";
 package raccoonai;
+
 option go_package = "./pb";
 
 // Legacy: the truck_incident entity of the retired Python backend (mechanic/sales reported). Kept for reference;

@@ -17,7 +17,8 @@ enum TruckRepairKind {
 }
 
 // One repair of one truck («Ремонтный лист»): open while end_at is unset, at most one open per truck.
-// Distinct from DriverIncident, a driver's report of a problem.
+// Distinct from DriverIncident, a driver's report of a problem. Stored in the truck_repair table, whose legacy
+// NOT NULL event column the server fills with TRUCK_INCIDENT_EVENT_TRUCK_MALFUNCTION (see truck_incident.proto).
 message TruckRepair {
   required uint64 id = 1 [json_name = "id"];
   required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
