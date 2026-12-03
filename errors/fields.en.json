@@ -106,5 +106,8 @@
   "note": "Note",
   "pin": "PIN",
   "level": "Level",
-  "target_id": "Customer or user"
+  "target_id": "Customer or user",
+  "repair_kind": "Repair difficulty",
+  "event": "Event",
+  "incident_reason": "Repair reason"
 }

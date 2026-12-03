@@ -32,12 +32,16 @@ message TruckIncidentList {
 message SendTruckToRepairRequest {
   required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
   required uint64 truck_id = 2 [json_name = "truck_id"];
+  // UNDEFINED is rejected.
   required TruckIncidentRepairKind repair_kind = 3 [json_name = "repair_kind"];
-  // At most 1000 characters.
+  // At most 1000 characters (checked by the server).
   optional string incident_reason = 4 [json_name = "incident_reason"];
   optional File document = 5 [json_name = "document"];
-  // Omitted = TRUCK_MALFUNCTION.
-  optional TruckIncidentEvent event = 6 [json_name = "event"];
+  // UNDEFINED is rejected.
+  optional TruckIncidentEvent event = 6 [
+    json_name = "event",
+    default = TRUCK_INCIDENT_EVENT_TRUCK_MALFUNCTION
+  ];
 }
 
 message CloseTruckIncidentRequest {
