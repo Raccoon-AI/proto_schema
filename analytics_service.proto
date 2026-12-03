@@ -126,12 +126,8 @@ message GasLevelPoint {
 message TruckFuelUsageRequest {
   required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
   required uint64 truck_id = 2 [json_name = "truck_id"];
-  repeated FuelUsageWindow windows = 3 [json_name = "windows"];
-}
-
-message FuelUsageWindow {
-  required google.protobuf.Timestamp from = 1 [json_name = "from"];
-  required google.protobuf.Timestamp to = 2 [json_name = "to"];
+  // At most 64. Only from and to are read.
+  repeated DateTimeFilter windows = 3 [json_name = "windows"];
 }
 
 // FuelUsage is one span's fuel accounting: end level = start + refueled − consumed.
@@ -143,7 +139,8 @@ message FuelUsage {
 }
 
 message TruckFuelUsageResponse {
-  // One per requested window, in the request's order.
+  // Exactly one per requested window, in the request's order: a window without a
+  // trustworthy reading still gets an entry, with both fields unset.
   repeated FuelUsage usages = 1 [json_name = "usages"];
 }
 
