@@ -10,7 +10,7 @@ option go_package = "./pb";
 // Repair sheet («Ремонтный лист»): a truck's repairs.
 service TruckIncidentService {
   rpc ListTruckIncidents(TruckIncidentListRequest) returns (TruckIncidentList) {}
-  // Opens a repair and moves the truck to IN_REPAIR.
+  // Opens a repair (event TRUCK_MALFUNCTION) and moves the truck to IN_REPAIR.
   rpc SendTruckToRepair(SendTruckToRepairRequest) returns (TruckIncident) {}
   // Closes an open repair and returns the truck to ACTIVE.
   rpc CloseTruckIncident(CloseTruckIncidentRequest) returns (TruckIncident) {}
@@ -23,10 +23,12 @@ message TruckIncidentListRequest {
   // true: open repairs (no end_at), false: closed ones, unset: both.
   optional bool open = 3 [json_name = "open"];
   repeated uint64 truck_ids = 4 [json_name = "truck_ids"];
+  optional ListFilter list_filter = 5 [json_name = "list_filter"];
 }
 
 message TruckIncidentList {
   repeated TruckIncident truck_incidents = 1 [json_name = "truck_incidents"];
+  optional ListInfo list_info = 2 [json_name = "list_info"];
 }
 
 message SendTruckToRepairRequest {
@@ -37,11 +39,6 @@ message SendTruckToRepairRequest {
   // At most 1000 characters (checked by the server).
   optional string incident_reason = 4 [json_name = "incident_reason"];
   optional File document = 5 [json_name = "document"];
-  // UNDEFINED is rejected.
-  optional TruckIncidentEvent event = 6 [
-    json_name = "event",
-    default = TRUCK_INCIDENT_EVENT_TRUCK_MALFUNCTION
-  ];
 }
 
 message CloseTruckIncidentRequest {
