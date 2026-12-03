@@ -50,6 +50,8 @@ message DriverOnShift {
   // Set only by ForceCompleteDriverOnShift: the incident that ended the shift
   // ahead of its work (a shift-level type, with the dispatcher's explanation).
   optional DriverIncident force_complete_incident = 31 [json_name = "force_complete_incident"];
+  // Declared consignment-note fact: fuel (ГСМ) used over the shift, in litres.
+  optional double fuel_litres = 32 [json_name = "fuel_litres"];
 
   required google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];
   optional google.protobuf.Timestamp updated_at = 102 [json_name = "updated_at"];
