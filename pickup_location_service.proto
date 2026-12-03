@@ -47,6 +47,9 @@ message PickupLocationListRequest {
 message ContainerGroupJobLink {
   required uint64 container_group_id = 1 [json_name = "container_group_id"];
   required JobType job_type = 2 [json_name = "job_type"];
+  // The schedule whose jobs the route group generates; one link per schedule. Unset: "Без графика", requests only.
+  // Per container group and job type a route group has either one link without a schedule or links with schedules.
+  optional uint64 schedule_id = 3 [json_name = "schedule_id"];
 }
 
 message BindContainerGroupsRequest {
@@ -58,6 +61,7 @@ message RemoveContainerGroupRequest {
   required uint64 container_group_id = 1 [json_name = "container_group_id"];
   required uint64 pickup_location_group_id = 2 [json_name = "pickup_location_group_id"];
   required JobType job_type = 3 [json_name = "job_type"];
+  optional uint64 schedule_id = 4 [json_name = "schedule_id"]; // removes only that schedule's link; unset: all links of the job type
 }
 
 message ReorderContainerGroupsRequest {
