@@ -3,6 +3,8 @@ package raccoonai;
 
 import "file_upload.proto";
 import "google/protobuf/timestamp.proto";
+import "truck.proto";
+import "user.proto";
 
 option go_package = "./pb";
 
@@ -36,6 +38,10 @@ message TruckIncident {
   // Repair sheet document (FILE_UPLOAD_TYPE_TRUCK_INCIDENT).
   optional uint64 document_id = 13 [json_name = "document_id"];
   optional FileUpload document = 14 [json_name = "document"];
+  // The truck, author and driver, deleted ones included: a repair keeps its history.
+  optional Truck truck = 15 [json_name = "truck"];
+  optional User author = 16 [json_name = "author"];
+  optional User driver = 17 [json_name = "driver"];
 }
 
 message TruckIncidentCreate {
