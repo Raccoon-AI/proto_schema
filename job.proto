@@ -96,10 +96,13 @@ message Job {
   // container in a photo is file_reports[].container_name.
   optional uint64 container_group_id = 60 [json_name = "container_group_id"];
   optional WeightSource weight_source = 62 [json_name = "weight_source"]; // unset when weight_kg is
-  // The container the job collects, and which containers of the group it services.
-  // Unset scope: derived from the job type.
+  // The container the dispatcher expects the job to collect. The driver's photos, not this
+  // field, say which container was actually collected (file_reports[].container_name).
   optional uint64 container_id = 63 [json_name = "container_id"];
-  optional JobContainerScope container_scope = 64 [json_name = "container_scope"];
+  // Capacity of the confirmed container this job collected: the volume of its type, not how
+  // full it was. Read-only, set by the system, unset until a confirmed container is collected.
+  // Not the billed or reported volume: that is fact_total_volume.
+  optional double fact_container_volume = 64 [json_name = "fact_container_volume"];
 }
 
 message JobCreate {
@@ -126,9 +129,9 @@ message JobCreate {
   optional uint64 pickup_location_group_id = 22 [json_name = "pickup_location_group_id"];
   // Containers the job covers (the dispatcher's «Кол-во контейнеров»).
   optional uint32 number_of_containers = 23 [json_name = "number_of_containers"];
-  // The container to collect (SPECIFIC scope) and which containers of the group the job services.
+  // The container the dispatcher expects the job to collect. It must belong to the same
+  // holding as the job's service provider.
   optional uint64 container_id = 24 [json_name = "container_id"];
-  optional JobContainerScope container_scope = 25 [json_name = "container_scope"];
 }
 
 message JobUpdate {
@@ -165,10 +168,9 @@ message JobUpdate {
   optional uint64 container_group_id = 34 [json_name = "container_group_id"];
   // Containers the job covers.
   optional uint32 number_of_containers = 35 [json_name = "number_of_containers"];
-  // The container the job collects; pairs with the SPECIFIC scope. Moving the
-  // scope off SPECIFIC without a container_id clears the stored container.
+  // The container the dispatcher expects the job to collect. It must belong to the same
+  // holding as the job's service provider.
   optional uint64 container_id = 36 [json_name = "container_id"];
-  optional JobContainerScope container_scope = 37 [json_name = "container_scope"];
 }
 
 message JobList {

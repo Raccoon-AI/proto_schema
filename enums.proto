@@ -625,14 +625,6 @@ enum BillingUnit {
   BILLING_UNIT_JOB_COMPLETED = 3; // за факт вывоза: once per completed job
 }
 
-// Which containers of its group a job services.
-enum JobContainerScope {
-  JOB_CONTAINER_SCOPE_UNDEFINED = 0;
-  JOB_CONTAINER_SCOPE_SPECIFIC = 1; // the container in job.container_id
-  JOB_CONTAINER_SCOPE_WHOLE_GROUP = 2; // every container of the group
-  JOB_CONTAINER_SCOPE_NOT_KNOWN = 3; // decided by the driver's photos
-}
-
 // What a tariff card prices.
 enum TariffCardType {
   TARIFF_CARD_TYPE_UNDEFINED = 0;

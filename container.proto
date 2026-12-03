@@ -83,8 +83,8 @@ message Container {
   optional Job last_job = 13 [json_name = "last_job"];
   // pickup_location_id preloaded, so a list does not need a call per location.
   optional PickupLocation pickup_location = 14 [json_name = "pickup_location"];
-  // Unset: not confirmed. Confirmed by CreateContainer, a dispatcher's number
-  // correction naming it, or ConfirmContainer.
+  // Unset: not confirmed. Confirmed means the number exists and its type was checked. Set by
+  // CreateContainer, a dispatcher's number correction naming it, or ConfirmContainer.
   optional google.protobuf.Timestamp confirmed_at = 15 [json_name = "confirmed_at"];
   // Unset when confirmed by the system.
   optional UserRef confirmed_by = 16 [json_name = "confirmed_by"];
