@@ -70,7 +70,7 @@
   "trips": "Trips",
   "truck": "Truck",
   "truck_id": "Truck",
-  "truck_incident": "Truck incident",
+  "truck_incident": "Repair sheet",
   "truck_number": "Truck number",
   "team": "Team",
   "truck_type": "Truck type",
@@ -106,5 +106,6 @@
   "note": "Note",
   "pin": "PIN",
   "level": "Level",
-  "target_id": "Customer or user"
+  "target_id": "Customer or user",
+  "repair_kind": "Repair difficulty"
 }

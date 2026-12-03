@@ -30,7 +30,7 @@ enum AuditLogType {
   AUDIT_LOG_TYPE_TRUCK_SHIFT_CREATED = 151;
   AUDIT_LOG_TYPE_TRUCK_SHIFT_COMPLETED = 152;
   // Driver reported a problem while on shift ("проблема на линии").
-  // Unrelated to the TruckIncident (repairs) entity. The specific
+  // Unrelated to the TruckRepair (repair sheet) entity. The specific
   // DriverIncidentType is carried in fields.incident_type.
   AUDIT_LOG_TYPE_TRUCK_SHIFT_INCIDENT_REPORTED = 153;
   AUDIT_LOG_TYPE_TRUCK_SHIFT_CANCELLED = 154;
