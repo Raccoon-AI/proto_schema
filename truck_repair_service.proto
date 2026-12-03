@@ -3,31 +3,31 @@ package raccoonai;
 
 import "file_upload.proto";
 import "general.proto";
-import "truck_incident.proto";
+import "truck_repair.proto";
 
 option go_package = "./pb";
 
-// Repair sheet («Ремонтный лист»): a truck's repairs.
-service TruckIncidentService {
-  rpc ListTruckIncidents(TruckIncidentListRequest) returns (TruckIncidentList) {}
-  // Opens a repair (event TRUCK_MALFUNCTION) and moves the truck to IN_REPAIR.
-  rpc SendTruckToRepair(SendTruckToRepairRequest) returns (TruckIncident) {}
-  // Closes an open repair and returns the truck to ACTIVE.
-  rpc CloseTruckIncident(CloseTruckIncidentRequest) returns (TruckIncident) {}
+// The repair sheet («Ремонтный лист»): a truck's repairs.
+service TruckRepairService {
+  rpc ListTruckRepairs(TruckRepairListRequest) returns (TruckRepairList) {}
+  // Opens a repair and moves the truck to IN_REPAIR.
+  rpc SendTruckToRepair(SendTruckToRepairRequest) returns (TruckRepair) {}
+  // Ends an open repair and returns the truck to ACTIVE.
+  rpc ReturnTruckFromRepair(ReturnTruckFromRepairRequest) returns (TruckRepair) {}
 }
 
-message TruckIncidentListRequest {
+message TruckRepairListRequest {
   required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
   // Repairs that overlap the range: started before `to`, not ended before `from`.
   optional DateTimeFilter datetime_filter = 2 [json_name = "datetime_filter"];
-  // true: open repairs (no end_at), false: closed ones, unset: both.
+  // true: open repairs (no end_at), false: ended ones, unset: both.
   optional bool open = 3 [json_name = "open"];
   repeated uint64 truck_ids = 4 [json_name = "truck_ids"];
   optional ListFilter list_filter = 5 [json_name = "list_filter"];
 }
 
-message TruckIncidentList {
-  repeated TruckIncident truck_incidents = 1 [json_name = "truck_incidents"];
+message TruckRepairList {
+  repeated TruckRepair truck_repairs = 1 [json_name = "truck_repairs"];
   optional ListInfo list_info = 2 [json_name = "list_info"];
 }
 
@@ -35,13 +35,13 @@ message SendTruckToRepairRequest {
   required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
   required uint64 truck_id = 2 [json_name = "truck_id"];
   // UNDEFINED is rejected.
-  required TruckIncidentRepairKind repair_kind = 3 [json_name = "repair_kind"];
+  required TruckRepairKind repair_kind = 3 [json_name = "repair_kind"];
   // At most 1000 characters (checked by the server).
-  optional string incident_reason = 4 [json_name = "incident_reason"];
+  optional string reason = 4 [json_name = "reason"];
   optional File document = 5 [json_name = "document"];
 }
 
-message CloseTruckIncidentRequest {
+message ReturnTruckFromRepairRequest {
   required uint64 id = 1 [json_name = "id"];
   required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
 }

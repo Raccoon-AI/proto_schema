@@ -8,7 +8,7 @@ import "google/protobuf/timestamp.proto";
 option go_package = "./pb";
 
 // Incident reported by a driver from the driver app.
-// Distinct from the legacy TruckIncident (mechanic/sales reported):
+// Distinct from the TruckRepair (the repair sheet):
 // a DriverIncident is always anchored to the driver's shift and may
 // additionally reference the active route and the current job.
 enum DriverIncidentType {

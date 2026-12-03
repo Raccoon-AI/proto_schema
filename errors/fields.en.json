@@ -107,6 +107,5 @@
   "pin": "PIN",
   "level": "Level",
   "target_id": "Customer or user",
-  "repair_kind": "Repair difficulty",
-  "incident_reason": "Repair reason"
+  "repair_kind": "Repair difficulty"
 }
