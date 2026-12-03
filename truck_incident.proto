@@ -1,6 +1,7 @@
 syntax = "proto2";
 package raccoonai;
 
+import "file_upload.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "./pb";
@@ -32,6 +33,9 @@ message TruckIncident {
   optional string incident_reason = 10 [json_name = "incident_reason"];
   optional TruckIncidentRepairKind repair_kind = 11 [json_name = "repair_kind"];
   optional uint64 driver_id = 12 [json_name = "driver_id"];
+  // Repair sheet document (FILE_UPLOAD_TYPE_TRUCK_INCIDENT).
+  optional uint64 document_id = 13 [json_name = "document_id"];
+  optional FileUpload document = 14 [json_name = "document"];
 }
 
 message TruckIncidentCreate {

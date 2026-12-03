@@ -1,0 +1,46 @@
+syntax = "proto2";
+package raccoonai;
+
+import "file_upload.proto";
+import "general.proto";
+import "truck_incident.proto";
+
+option go_package = "./pb";
+
+// Repair sheet («Ремонтный лист»): a truck's repairs.
+service TruckIncidentService {
+  rpc ListTruckIncidents(TruckIncidentListRequest) returns (TruckIncidentList) {}
+  // Opens a repair and moves the truck to IN_REPAIR.
+  rpc SendTruckToRepair(SendTruckToRepairRequest) returns (TruckIncident) {}
+  // Closes an open repair and returns the truck to ACTIVE.
+  rpc CloseTruckIncident(CloseTruckIncidentRequest) returns (TruckIncident) {}
+}
+
+message TruckIncidentListRequest {
+  required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
+  // Repairs that overlap the range: started before `to`, not ended before `from`.
+  optional DateTimeFilter datetime_filter = 2 [json_name = "datetime_filter"];
+  // true: open repairs (no end_at), false: closed ones, unset: both.
+  optional bool open = 3 [json_name = "open"];
+  repeated uint64 truck_ids = 4 [json_name = "truck_ids"];
+}
+
+message TruckIncidentList {
+  repeated TruckIncident truck_incidents = 1 [json_name = "truck_incidents"];
+}
+
+message SendTruckToRepairRequest {
+  required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
+  required uint64 truck_id = 2 [json_name = "truck_id"];
+  required TruckIncidentRepairKind repair_kind = 3 [json_name = "repair_kind"];
+  // At most 1000 characters.
+  optional string incident_reason = 4 [json_name = "incident_reason"];
+  optional File document = 5 [json_name = "document"];
+  // Omitted = TRUCK_MALFUNCTION.
+  optional TruckIncidentEvent event = 6 [json_name = "event"];
+}
+
+message CloseTruckIncidentRequest {
+  required uint64 id = 1 [json_name = "id"];
+  required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
+}
