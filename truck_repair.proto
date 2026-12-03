@@ -27,7 +27,8 @@ message TruckRepair {
   // The truck's current or latest shift when it was sent, and that shift's driver.
   optional uint64 shift_id = 5 [json_name = "shift_id"];
   optional uint64 driver_id = 6 [json_name = "driver_id"];
-  required TruckRepairKind repair_kind = 7 [json_name = "repair_kind"];
+  // Unset on legacy rows the Python backend wrote without one.
+  optional TruckRepairKind repair_kind = 7 [json_name = "repair_kind"];
   optional string reason = 8 [json_name = "reason"];
   required google.protobuf.Timestamp start_at = 9 [json_name = "start_at"];
   optional google.protobuf.Timestamp end_at = 10 [json_name = "end_at"];
