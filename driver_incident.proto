@@ -25,7 +25,7 @@ enum DriverIncidentType {
   // Types available only on a job ("проблема на задаче").
   // A driver's report of the first three closes the reported job as
   // NOT_COMPLETED and the route moves on; a blocked or closed pickup also gets
-  // a second attempt at the same order.
+  // a second attempt at the same order (go-backend #470).
   DRIVER_INCIDENT_TYPE_PICKUP_LOCATION_BLOCKED = 6; // КП запаркована машинами
   DRIVER_INCIDENT_TYPE_PICKUP_LOCATION_NO_ACCESS = 7; // Нет доступа к КП (закрыто)
   DRIVER_INCIDENT_TYPE_UNSUITABLE_EQUIPMENT = 8; // Неподходящая техника
@@ -74,6 +74,11 @@ message DriverIncident {
 // unique per owner, status INACTIVE is the archive) plus what a driver's report of
 // it does. A new type only records. Editing or archiving one changes no recorded
 // incident.
+//
+// The settings depend on each other: retries_pickup needs closes_job; closes_job
+// and photos_required need driver_reportable; closes_job excludes shift_level.
+// Create and Update refuse a combination that breaks a rule with
+// INVALID_FIELD_VALUE naming the field.
 message CustomDriverIncidentType {
   required uint64 id = 1 [json_name = "id"];
   required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
@@ -107,7 +112,10 @@ message CustomDriverIncidentTypeCreate {
   optional bool photos_required = 7 [json_name = "photos_required"];
 }
 
-// Unset fields are kept. status INACTIVE archives, ACTIVE restores.
+// Unset fields are kept. status INACTIVE archives, ACTIVE restores. The rules
+// are checked on the type as it would be saved, stored values included: setting
+// shift_level on a type that closes the job is refused unless closes_job is
+// cleared in the same call.
 message CustomDriverIncidentTypeUpdate {
   required uint64 id = 1 [json_name = "id"];
   required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
@@ -120,7 +128,9 @@ message CustomDriverIncidentTypeUpdate {
   optional bool photos_required = 9 [json_name = "photos_required"];
 }
 
-// Types of the owners, oldest first; no statuses match all.
+// Types of the owners, oldest first; no statuses match all. The caller needs
+// view access to every owner listed; an empty owner list is refused
+// (OWNER_ORGANIZATION_LIST_REQUIRED), never read as every organization.
 message CustomDriverIncidentTypeListRequest {
   repeated uint64 owner_organization_ids = 1 [json_name = "owner_organization_ids"];
   repeated LocationStatus statuses = 2 [json_name = "statuses"];
@@ -145,7 +155,8 @@ message DriverIncidentTypeOption {
   required bool closes_job = 5 [json_name = "closes_job"];
   required bool retries_pickup = 6 [json_name = "retries_pickup"];
   required bool photos_required = 7 [json_name = "photos_required"];
-  // A driver may report it; always true in the driver's own list.
+  // A driver may report it. Always true in ListDriverIncidentTypes, which leaves
+  // out the types only a dispatcher records.
   required bool driver_reportable = 8 [json_name = "driver_reportable"];
 }
 
@@ -175,6 +186,8 @@ message DriverIncidentListRequest {
   optional uint64 route_id = 6 [json_name = "route_id"];
   // Only the incidents of these jobs.
   repeated uint64 job_ids = 7 [json_name = "job_ids"];
+  // Only the incidents of this custom type, still within owner_organization_id:
+  // another organization's type id matches nothing.
   optional uint64 custom_driver_incident_type_id = 8 [json_name = "custom_driver_incident_type_id"];
 }
 

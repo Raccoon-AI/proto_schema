@@ -37,8 +37,11 @@ message ReportIncidentRequest {
   repeated File files = 2 [json_name = "files"];
   // The job the report is about, for ReportJobIncident. Must be a job that is
   // currently in progress on the driver's active route — a stale or foreign id
-  // is rejected rather than silently replaced. Required: several jobs of one
-  // pickup location are in progress at once. Ignored by ReportShiftIncident.
+  // is rejected rather than silently replaced. Required, and refused with
+  // REQUIRED_FIELD_MISSING when unset: several jobs of one pickup location are
+  // in progress at once, so the backend never picks one itself (it has refused
+  // since go-backend #252; the comment here was out of date). Ignored by
+  // ReportShiftIncident.
   optional uint64 job_id = 3 [json_name = "job_id"];
   // Required for type CUSTOM: an active, driver-reportable type of the shift's
   // organization (see ListDriverIncidentTypes).
@@ -242,8 +245,9 @@ service DriverService {
   // PICKUP_LOCATION_NO_ACCESS, UNSUITABLE_EQUIPMENT, a custom type with
   // closes_job) marks it NOT_COMPLETED and the route advances as if the job was
   // completed; a route left with no assignable jobs moves to RETURNING. A type
-  // that retries the pickup (the first two, a custom type with retries_pickup)
-  // also creates a second attempt at the order. Other types only record.
+  // that retries the pickup (the first two, since go-backend #470; a custom type
+  // with retries_pickup) also creates a second attempt at the order. Other types
+  // only record.
   rpc ReportJobIncident(ReportIncidentRequest) returns (DriverIncident) {}
 
   // Every reason the driver may report on the current shift, with what
