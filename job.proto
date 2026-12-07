@@ -16,7 +16,8 @@ import "user.proto";
 
 option go_package = "./pb";
 
-// A container the dispatcher names on a job.
+// A container the dispatcher names on a job. A job's list is unique by (container_id, event): one
+// container may appear twice, once collected and once delivered. The order carries no meaning.
 message JobContainer {
   required uint64 container_id = 1 [json_name = "container_id"];
   // Unset or undefined: COLLECTED, except on the add job types, where it is DELIVERED.
