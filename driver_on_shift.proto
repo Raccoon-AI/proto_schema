@@ -18,8 +18,6 @@ message DriverOnShiftEventIn {
 }
 
 message DriverOnShift {
-  // Were force_complete_reason / force_complete_explanation, replaced by force_complete_incident.
-  reserved 29, 30;
   required uint64 id = 1 [json_name = "id"];
   required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
   required uint64 author_id = 3 [json_name = "author_id"];
