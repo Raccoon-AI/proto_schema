@@ -30,7 +30,7 @@ enum AuditLogType {
   AUDIT_LOG_TYPE_TRUCK_SHIFT_CREATED = 151;
   AUDIT_LOG_TYPE_TRUCK_SHIFT_COMPLETED = 152;
   // Driver reported a problem while on shift ("проблема на линии").
-  // Unrelated to the TruckIncident (repairs) entity. The specific
+  // Unrelated to the TruckRepair (repair sheet) entity. The specific
   // DriverIncidentType is carried in fields.incident_type.
   AUDIT_LOG_TYPE_TRUCK_SHIFT_INCIDENT_REPORTED = 153;
   AUDIT_LOG_TYPE_TRUCK_SHIFT_CANCELLED = 154;
@@ -59,6 +59,9 @@ enum AuditLogType {
   AUDIT_LOG_TYPE_ROUTE_APPROVED = 257;
   // Jobs added to or removed from a route; ids in fields.added_job_ids / removed_job_ids.
   AUDIT_LOG_TYPE_ROUTE_JOBS_CHANGED = 258;
+  // Written by the notification poller, one per route with jobs past their planned end;
+  // fields.job_ids lists the overdue jobs. The row is the "already told" marker.
+  AUDIT_LOG_TYPE_ROUTE_JOBS_OVERDUE = 259;
 
   // addition and update events
   AUDIT_LOG_TYPE_CLIENT_ADDED = 301;
@@ -83,6 +86,16 @@ enum AuditLogType {
   // Written by the notification poller, one per notified gov org per tick;
   // fields.gps_stop_ids lists the new stops. Feeds the push, not the GovDash list.
   AUDIT_LOG_TYPE_SUSPICIOUS_STOPS_NOTIFIED = 354;
+  // Written by the notification poller, one per notified gov org per day;
+  // fields.report_date and fields.truck_ids list yesterday's no-GPS trucks.
+  AUDIT_LOG_TYPE_TRUCKS_NO_GPS_NOTIFIED = 355;
+  // Same, for trucks carrying waste 2+ calendar days without unloading.
+  AUDIT_LOG_TYPE_TRUCKS_NOT_UNLOADED_NOTIFIED = 356;
+  // Written by the notification poller, one per flagged truck-day, owned by
+  // the gov org that tracks the truck (its district when it has one). Feed
+  // the GovDash notifications list; never sent.
+  AUDIT_LOG_TYPE_TRUCK_NO_GPS_DETECTED = 357;
+  AUDIT_LOG_TYPE_TRUCK_NOT_UNLOADED_DETECTED = 358;
 
   // 360 - 370 Contract related events
   // Written by the notification poller; fields.reminder ("30d" / "7d") and

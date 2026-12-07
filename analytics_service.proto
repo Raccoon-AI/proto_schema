@@ -120,6 +120,30 @@ message GasLevelPoint {
   optional double gas_level = 2 [json_name = "gas_level"];
 }
 
+// TruckFuelUsageRequest asks how much fuel one truck used over each of the given
+// spans — a consignment note's shift and its trips — off its calibrated
+// fuel-level sensor. Each span is measured on its own, so they may overlap.
+message TruckFuelUsageRequest {
+  required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
+  required uint64 truck_id = 2 [json_name = "truck_id"];
+  // At most 64. Only from and to are read.
+  repeated DateTimeFilter windows = 3 [json_name = "windows"];
+}
+
+// FuelUsage is one span's fuel accounting: end level = start + refueled − consumed.
+// Both are unset when the sensor has no trustworthy reading over the span —
+// unknown, not zero.
+message FuelUsage {
+  optional double consumed_litres = 1 [json_name = "consumed_litres"];
+  optional double refueled_litres = 2 [json_name = "refueled_litres"];
+}
+
+message TruckFuelUsageResponse {
+  // Exactly one per requested window, in the request's order: a window without a
+  // trustworthy reading still gets an entry, with both fields unset.
+  repeated FuelUsage usages = 1 [json_name = "usages"];
+}
+
 message GasLevelSeriesResponse {
   optional uint64 truck_id = 1 [json_name = "truck_id"];
   repeated GasLevelPoint points = 2 [json_name = "points"];
@@ -369,4 +393,5 @@ service AnalyticsService {
   rpc GetTruckLatestReadings(TruckLatestReadingsRequest) returns (TruckLatestReadingsResponse) {}
   rpc GetRouteDetails(RouteDetailsRequest) returns (RouteDetailsResponse) {}
   rpc GetUnfulfilledJobs(UnfulfilledJobsRequest) returns (UnfulfilledJobsResponse) {}
+  rpc GetTruckFuelUsage(TruckFuelUsageRequest) returns (TruckFuelUsageResponse) {}
 }

@@ -190,5 +190,8 @@
   "ERROR_CODE_CONTAINER_GROUP_SCHEDULE_OVERLAP": "{{date}} бұл кесте {{schedule}} кестесімен қиылысады",
   "ERROR_CODE_CONTAINER_GROUP_SCHEDULE_INVALID_RULES": "Кесте ережелері қате",
   "ERROR_CODE_CONTAINER_GROUP_SCHEDULE_INVALID_PERIOD": "Кестенің басталуы аяқталуынан кеш болмауы керек",
-  "ERROR_CODE_CONTAINER_GROUP_ROUTE_GROUP_OUTSIDE_ZONE": "Бағыттық топ ұйымы {{id}} контейнерлер тобының жауапкершілік аймағына кірмейді"
+  "ERROR_CODE_CONTAINER_GROUP_ROUTE_GROUP_OUTSIDE_ZONE": "Бағыттық топ ұйымы {{id}} контейнерлер тобының жауапкершілік аймағына кірмейді",
+  "ERROR_CODE_CONTAINER_GROUP_SCHEDULE_OVERNIGHT_OVERLAP": "{{date}} түн ортасынан кейінгі терезе {{next_date}} терезесімен қиылысады",
+  "ERROR_CODE_DELETE_IN_USE": "{{entity}} {{id}} жою мүмкін емес: оны {{used_by}} пайдаланады ({{count}})",
+  "ERROR_CODE_DELETE_WRONG_STATUS": "{{status}} күйіндегі {{entity}} {{id}} жою мүмкін емес"
 }

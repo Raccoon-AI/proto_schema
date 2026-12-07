@@ -27,4 +27,16 @@ service AdminService {
   rpc SetDefaultRolesToAllOrganizationUsers(IdRequest) returns (MessageResponse) {}
   // Invite user via registration link
   rpc InviteUser(InviteUserRequest) returns (InviteUserResponse) {}
+  // Soft deletes, mainly for e2e test cleanup. Each refuses while live records still use the target.
+  // Contract: no live job, pickup location (direct or subscribed), container group, accounting document or payment on it.
+  rpc DeleteContract(IdRequest) returns (MessageResponse) {}
+  // Job: CANCELLED or NOT_COMPLETED, and not on an accounting document.
+  rpc DeleteJob(IdRequest) returns (MessageResponse) {}
+  // User: not on a started shift and not the primary user of an organization or container group.
+  // Frees the email, phone and PIN, ends sessions and drops group memberships.
+  rpc DeleteUser(IdRequest) returns (MessageResponse) {}
+  // Route: CANCELLED with no live jobs.
+  rpc DeleteRoute(IdRequest) returns (MessageResponse) {}
+  // Container type: no live container, container group or truck capability row uses it.
+  rpc DeleteContainerType(IdRequest) returns (MessageResponse) {}
 }

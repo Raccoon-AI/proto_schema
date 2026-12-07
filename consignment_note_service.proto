@@ -15,7 +15,7 @@ message SetCrewToShiftRequest {
 }
 
 // SetShiftConsignmentNoteRequest declares the shift's own facts: where and when
-// the truck left and came back, and the engine hours and mileage it ran.
+// the truck left and came back, and the engine hours, mileage and fuel it ran on.
 message SetShiftConsignmentNoteRequest {
   required uint64 driver_on_shift_id = 1 [json_name = "driver_on_shift_id"];
   required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
@@ -25,9 +25,10 @@ message SetShiftConsignmentNoteRequest {
   optional google.protobuf.Timestamp arrival_time = 6 [json_name = "arrival_time"];
   optional double engine_hours = 7 [json_name = "engine_hours"];
   optional double mileage = 8 [json_name = "mileage"];
+  optional double fuel_litres = 9 [json_name = "fuel_litres"];
 }
 
-// RouteConsignmentNote declares what one trip carried and how far it travelled.
+// RouteConsignmentNote declares what one trip carried, how far it travelled and the fuel it used.
 message RouteConsignmentNote {
   required uint64 route_id = 1 [json_name = "route_id"];
   optional double mileage = 2 [json_name = "mileage"];
@@ -36,6 +37,7 @@ message RouteConsignmentNote {
   optional google.protobuf.Timestamp fact_start_at = 5 [json_name = "fact_start_at"];
   optional google.protobuf.Timestamp fact_end_at = 6 [json_name = "fact_end_at"];
   optional uint64 destination_location_id = 7 [json_name = "destination_location_id"];
+  optional double fuel_litres = 8 [json_name = "fuel_litres"];
 }
 
 // SetRouteConsignmentNotesRequest writes a whole table of trips at once — every
@@ -56,6 +58,8 @@ message JobConsignmentNote {
   repeated double container_coefficients = 4 [json_name = "container_coefficients"];
   // Overrides the derived volume.
   optional double fact_total_volume = 5 [json_name = "fact_total_volume"];
+  // true drops the declared weight_kg; the job gets its trip share again. Not with weight_kg.
+  optional bool split_weight = 6 [json_name = "split_weight"];
 }
 
 // SetJobConsignmentNotesRequest writes a whole table of service acts at once —
