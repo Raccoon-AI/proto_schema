@@ -21,6 +21,7 @@
   "contract_id": "Шарт",
   "date": "Күні",
   "depot_id": "База",
+  "destination_location_id": "Баратын орны",
   "disabled_job_types": "Жұмыс түрлері",
   "disposal_site_id": "Полигон",
   "driver_id": "Жүргізуші",
@@ -69,7 +70,8 @@
   "trips": "Рейстер",
   "truck": "Көлік",
   "truck_id": "Көлік",
-  "truck_incident": "Көлік оқиғасы",
+  "truck_incident": "Жөндеу парағы (ескі)",
+  "truck_repair": "Жөндеу парағы",
   "truck_number": "Көлік нөмірі",
   "team": "Команда",
   "truck_type": "Көлік түрі",
@@ -105,5 +107,6 @@
   "note": "Жазба",
   "pin": "PIN-код",
   "level": "Деңгей",
-  "target_id": "Клиент немесе пайдаланушы"
+  "target_id": "Клиент немесе пайдаланушы",
+  "repair_kind": "Жөндеу күрделілігі"
 }

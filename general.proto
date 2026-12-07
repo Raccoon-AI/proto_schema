@@ -305,6 +305,10 @@ enum ErrorCode {
   ERROR_CODE_TYPE_DUPLICATE_IN_HOLDING = 2403;
   ERROR_CODE_TRUCK_TYPE_IN_USE = 2404;
 
+  // admin deletes
+  ERROR_CODE_DELETE_IN_USE = 2501;
+  ERROR_CODE_DELETE_WRONG_STATUS = 2502;
+
   // Client-side conditions. The backend never sends these; they live here so a
   // client has one registry of every error it can show. Expect them in the
   // go-backend reachability report as permanently unreachable.

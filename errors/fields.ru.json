@@ -21,6 +21,7 @@
   "contract_id": "Договор",
   "date": "Дата",
   "depot_id": "База",
+  "destination_location_id": "Пункт назначения",
   "disabled_job_types": "Типы работ",
   "disposal_site_id": "Полигон",
   "driver_id": "Водитель",
@@ -69,7 +70,8 @@
   "trips": "Рейсы",
   "truck": "Машина",
   "truck_id": "Машина",
-  "truck_incident": "Инцидент машины",
+  "truck_incident": "Ремонтный лист (устар.)",
+  "truck_repair": "Ремонтный лист",
   "truck_number": "Номер машины",
   "team": "Команда",
   "truck_type": "Тип машины",
@@ -105,5 +107,6 @@
   "note": "Заметка",
   "pin": "PIN-код",
   "level": "Уровень",
-  "target_id": "Клиент или пользователь"
+  "target_id": "Клиент или пользователь",
+  "repair_kind": "Сложность ремонта"
 }

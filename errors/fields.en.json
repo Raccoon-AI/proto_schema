@@ -21,6 +21,7 @@
   "contract_id": "Contract",
   "date": "Date",
   "depot_id": "Depot",
+  "destination_location_id": "Destination",
   "disabled_job_types": "Job types",
   "disposal_site_id": "Disposal site",
   "driver_id": "Driver",
@@ -69,7 +70,8 @@
   "trips": "Trips",
   "truck": "Truck",
   "truck_id": "Truck",
-  "truck_incident": "Truck incident",
+  "truck_incident": "Repair sheet (legacy)",
+  "truck_repair": "Repair sheet",
   "truck_number": "Truck number",
   "team": "Team",
   "truck_type": "Truck type",
@@ -105,5 +107,6 @@
   "note": "Note",
   "pin": "PIN",
   "level": "Level",
-  "target_id": "Customer or user"
+  "target_id": "Customer or user",
+  "repair_kind": "Repair difficulty"
 }
