@@ -108,5 +108,10 @@
   "pin": "PIN",
   "level": "Level",
   "target_id": "Customer or user",
-  "repair_kind": "Repair difficulty"
+  "repair_kind": "Repair difficulty",
+  "custom_driver_incident_type_id": "Custom incident type",
+  "files": "Files",
+  "closes_job": "Closes the job",
+  "retries_pickup": "Second attempt",
+  "photos_required": "Photos required"
 }

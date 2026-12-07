@@ -1,6 +1,7 @@
 syntax = "proto2";
 package raccoonai;
 
+import "enums.proto";
 import "file_upload.proto";
 import "general.proto";
 import "google/protobuf/timestamp.proto";
@@ -22,9 +23,9 @@ enum DriverIncidentType {
   DRIVER_INCIDENT_TYPE_OTHER = 5; // Другое (с вами свяжется диспетчер)
 
   // Types available only on a job ("проблема на задаче").
-  // Post-action: the jobs currently in progress are marked NOT_COMPLETED (no
-  // copies are created — the dispatcher decides how to handle the missed
-  // pickup) and the route moves on.
+  // A driver's report of the first three closes the reported job as
+  // NOT_COMPLETED and the route moves on; a blocked or closed pickup also gets
+  // a second attempt at the same order (go-backend #470).
   DRIVER_INCIDENT_TYPE_PICKUP_LOCATION_BLOCKED = 6; // КП запаркована машинами
   DRIVER_INCIDENT_TYPE_PICKUP_LOCATION_NO_ACCESS = 7; // Нет доступа к КП (закрыто)
   DRIVER_INCIDENT_TYPE_UNSUITABLE_EQUIPMENT = 8; // Неподходящая техника
@@ -34,6 +35,10 @@ enum DriverIncidentType {
   // The job's day ended without it being done: recorded by the system (the
   // midnight expiry) or by a dispatcher, never reported by a driver.
   DRIVER_INCIDENT_TYPE_EXPIRED = 10; // Не успели (долг)
+
+  // An organization's own reason: a CustomDriverIncidentType, named by
+  // custom_driver_incident_type_id wherever this type is sent or stored.
+  DRIVER_INCIDENT_TYPE_CUSTOM = 11;
 }
 
 message DriverIncident {
@@ -55,6 +60,108 @@ message DriverIncident {
   optional uint64 author_id = 11 [json_name = "author_id"];
   // Free text, e.g. a dispatcher's explanation (required for OTHER).
   optional string explanation = 12 [json_name = "explanation"];
+  // CUSTOM only: the organization's type, and its name when this was recorded
+  // (renaming or archiving the type leaves it).
+  optional uint64 custom_driver_incident_type_id = 13 [json_name = "custom_driver_incident_type_id"];
+  optional string custom_driver_incident_name = 14 [json_name = "custom_driver_incident_name"];
+  // What a driver's report did: closed its job as NOT_COMPLETED, and created a
+  // second attempt at the order. False on a dispatcher's or the system's.
+  optional bool closed_job = 15 [json_name = "closed_job"];
+  optional bool retried_pickup = 16 [json_name = "retried_pickup"];
+}
+
+// An organization's own incident reason, kept like OrganizationLabel (owner, name
+// unique per owner, status INACTIVE is the archive) plus what a driver's report of
+// it does. A new type only records. Editing or archiving one changes no recorded
+// incident.
+//
+// The settings depend on each other: retries_pickup needs closes_job; closes_job
+// and photos_required need driver_reportable; closes_job excludes shift_level.
+// Create and Update refuse a combination that breaks a rule with
+// INVALID_FIELD_VALUE naming the field.
+message CustomDriverIncidentType {
+  required uint64 id = 1 [json_name = "id"];
+  required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
+  required string name = 3 [json_name = "name"];
+  required LocationStatus status = 4 [json_name = "status"];
+  // May be reported on the shift, without a job; otherwise on a job only.
+  required bool shift_level = 5 [json_name = "shift_level"];
+  // Offered to the driver; otherwise only a dispatcher records it.
+  required bool driver_reportable = 6 [json_name = "driver_reportable"];
+  // A driver's report closes the job as NOT_COMPLETED and the route moves on.
+  // Needs driver_reportable, and not shift_level.
+  required bool closes_job = 7 [json_name = "closes_job"];
+  // The closed job's order gets a second attempt, as for PICKUP_LOCATION_BLOCKED.
+  // Needs closes_job.
+  required bool retries_pickup = 8 [json_name = "retries_pickup"];
+  // A driver's report without a file is refused. Needs driver_reportable.
+  required bool photos_required = 9 [json_name = "photos_required"];
+
+  required google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];
+  optional google.protobuf.Timestamp updated_at = 102 [json_name = "updated_at"];
+}
+
+// Unset settings are false: the type only records.
+message CustomDriverIncidentTypeCreate {
+  required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
+  required string name = 2 [json_name = "name"];
+  optional bool shift_level = 3 [json_name = "shift_level"];
+  optional bool driver_reportable = 4 [json_name = "driver_reportable"];
+  optional bool closes_job = 5 [json_name = "closes_job"];
+  optional bool retries_pickup = 6 [json_name = "retries_pickup"];
+  optional bool photos_required = 7 [json_name = "photos_required"];
+}
+
+// Unset fields are kept. status INACTIVE archives, ACTIVE restores. The rules
+// are checked on the type as it would be saved, stored values included: setting
+// shift_level on a type that closes the job is refused unless closes_job is
+// cleared in the same call.
+message CustomDriverIncidentTypeUpdate {
+  required uint64 id = 1 [json_name = "id"];
+  required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
+  optional string name = 3 [json_name = "name"];
+  optional LocationStatus status = 4 [json_name = "status"];
+  optional bool shift_level = 5 [json_name = "shift_level"];
+  optional bool driver_reportable = 6 [json_name = "driver_reportable"];
+  optional bool closes_job = 7 [json_name = "closes_job"];
+  optional bool retries_pickup = 8 [json_name = "retries_pickup"];
+  optional bool photos_required = 9 [json_name = "photos_required"];
+}
+
+// Types of the owners, oldest first; no statuses match all. The caller needs
+// view access to every owner listed; an empty owner list is refused
+// (OWNER_ORGANIZATION_LIST_REQUIRED), never read as every organization.
+message CustomDriverIncidentTypeListRequest {
+  repeated uint64 owner_organization_ids = 1 [json_name = "owner_organization_ids"];
+  repeated LocationStatus statuses = 2 [json_name = "statuses"];
+}
+
+message CustomDriverIncidentTypeList {
+  repeated CustomDriverIncidentType custom_driver_incident_types = 1 [json_name = "custom_driver_incident_types"];
+  // Every default type with what it does, by enum number, to show beside the
+  // organization's own: the same for every organization, not editable.
+  repeated DriverIncidentTypeOption default_driver_incident_types = 2 [json_name = "default_driver_incident_types"];
+}
+
+// An incident type with what a driver's report of it does. Default types are
+// labelled by the client; a custom one carries its name.
+message DriverIncidentTypeOption {
+  required DriverIncidentType type = 1 [json_name = "type"];
+  // CUSTOM only.
+  optional uint64 custom_driver_incident_type_id = 2 [json_name = "custom_driver_incident_type_id"];
+  optional string name = 3 [json_name = "name"];
+  // Reportable on the shift (ReportShiftIncident) as well as on a job.
+  required bool shift_level = 4 [json_name = "shift_level"];
+  required bool closes_job = 5 [json_name = "closes_job"];
+  required bool retries_pickup = 6 [json_name = "retries_pickup"];
+  required bool photos_required = 7 [json_name = "photos_required"];
+  // A driver may report it. Always true in ListDriverIncidentTypes, which leaves
+  // out the types only a dispatcher records.
+  required bool driver_reportable = 8 [json_name = "driver_reportable"];
+}
+
+message DriverIncidentTypeOptionList {
+  repeated DriverIncidentTypeOption driver_incident_types = 1 [json_name = "driver_incident_types"];
 }
 
 // A dispatcher's incident on a job: why it was not carried out. Recorded as is: the
@@ -66,6 +173,8 @@ message JobIncidentCreateRequest {
   required DriverIncidentType type = 3 [json_name = "type"];
   // Required for OTHER; at most 255 characters.
   optional string explanation = 4 [json_name = "explanation"];
+  // Required for CUSTOM: an active type of the job's provider.
+  optional uint64 custom_driver_incident_type_id = 5 [json_name = "custom_driver_incident_type_id"];
 }
 
 message DriverIncidentListRequest {
@@ -77,6 +186,9 @@ message DriverIncidentListRequest {
   optional uint64 route_id = 6 [json_name = "route_id"];
   // Only the incidents of these jobs.
   repeated uint64 job_ids = 7 [json_name = "job_ids"];
+  // Only the incidents of this custom type, still within owner_organization_id:
+  // another organization's type id matches nothing.
+  optional uint64 custom_driver_incident_type_id = 8 [json_name = "custom_driver_incident_type_id"];
 }
 
 message DriverIncidentList {
