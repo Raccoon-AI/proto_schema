@@ -631,3 +631,10 @@ enum TariffCardType {
   TARIFF_CARD_TYPE_JOB = 1; // a job type, per billing unit
   TARIFF_CARD_TYPE_RENT = 2; // bunker rent, per bunker; no job type, no unit
 }
+
+// Moved from container.proto so job.proto can use it (same package, wire-compatible).
+enum ContainerTrackingEvent {
+  CONTAINER_TRACKING_EVENT_UNDEFINED = 0;
+  CONTAINER_TRACKING_EVENT_DELIVERED = 1;
+  CONTAINER_TRACKING_EVENT_COLLECTED = 2;
+}

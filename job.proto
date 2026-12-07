@@ -16,6 +16,18 @@ import "user.proto";
 
 option go_package = "./pb";
 
+// A container the dispatcher names on a job.
+message JobContainer {
+  required uint64 container_id = 1 [json_name = "container_id"];
+  // Unset or undefined: COLLECTED, except on the add job types, where it is DELIVERED.
+  optional ContainerTrackingEvent event = 2 [json_name = "event"];
+}
+
+// Wrapper so that "not sent" and "clear" differ on update.
+message JobContainersUpdate {
+  repeated JobContainer containers = 1 [json_name = "containers"];
+}
+
 // To be deprecated
 message JobEventIn {
   required JobEvent event = 1 [json_name = "event"];
@@ -24,6 +36,8 @@ message JobEventIn {
 }
 
 message Job {
+  reserved 63;
+  reserved "container_id";
   required uint64 id = 1 [json_name = "id"];
   required google.protobuf.Timestamp created_at = 2 [json_name = "created_at"];
   required uint64 service_provider_id = 3 [json_name = "service_provider_id"];
@@ -97,17 +111,19 @@ message Job {
   // number of the container in a photo is file_reports[].container_name.
   optional uint64 container_group_id = 60 [json_name = "container_group_id"];
   optional WeightSource weight_source = 62 [json_name = "weight_source"]; // unset when weight_kg is
-  // The container the dispatcher expects the job to collect. The driver's photos, not this
-  // field, say which container was actually collected (file_reports[].container_name).
-  optional uint64 container_id = 63 [json_name = "container_id"];
   // Capacity of the confirmed containers this job collected: the sum of their types' volumes,
   // not how full they were. Read-only, set by the system from the job's container events.
   // Unset when it collected none, or any collected container is unconfirmed or its type has no
   // volume. Not the billed or reported volume: that is fact_total_volume.
   optional double fact_container_volume = 64 [json_name = "fact_container_volume"];
+  // Containers the dispatcher expects the job to collect or deliver. The driver's photos, not
+  // this list, say which containers were actually moved (container events).
+  repeated JobContainer containers = 65 [json_name = "containers"];
 }
 
 message JobCreate {
+  reserved 24;
+  reserved "container_id";
   optional uint64 service_provider_id = 1 [json_name = "service_provider_id"]; // To be switched to required in the future
   optional uint64 service_receiver_id = 2 [json_name = "service_receiver_id"]; // To be switched to required in the future
   optional google.protobuf.Timestamp tw_start_at = 3 [json_name = "tw_start_at"];
@@ -131,12 +147,14 @@ message JobCreate {
   optional uint64 pickup_location_group_id = 22 [json_name = "pickup_location_group_id"];
   // Containers the job covers (the dispatcher's «Кол-во контейнеров»).
   optional uint32 number_of_containers = 23 [json_name = "number_of_containers"];
-  // The container the dispatcher expects the job to collect. It must belong to the same holding
-  // as the job's service provider; one outside container_group_id is accepted. 0 names none.
-  optional uint64 container_id = 24 [json_name = "container_id"];
+  // Containers the dispatcher expects the job to collect or deliver. Each must belong to the same
+  // holding as the job's service provider; one outside container_group_id is accepted.
+  repeated JobContainer containers = 25 [json_name = "containers"];
 }
 
 message JobUpdate {
+  reserved 36;
+  reserved "container_id";
   required uint64 id = 1 [json_name = "id"];
   optional uint64 service_provider_id = 2 [json_name = "service_provider_id"]; // To be switched to required in the future
   optional uint64 service_receiver_id = 3 [json_name = "service_receiver_id"]; // To be switched to required in the future
@@ -170,10 +188,8 @@ message JobUpdate {
   optional uint64 container_group_id = 34 [json_name = "container_group_id"];
   // Containers the job covers.
   optional uint32 number_of_containers = 35 [json_name = "number_of_containers"];
-  // The container the dispatcher expects the job to collect. It must belong to the same holding
-  // as the job's service provider; one outside the job's group is accepted, and changing the
-  // group keeps it. 0 unassigns it.
-  optional uint64 container_id = 36 [json_name = "container_id"];
+  // Absent leaves the job's containers unchanged; present replaces them, an empty list clears them.
+  optional JobContainersUpdate containers = 37 [json_name = "containers"];
 }
 
 message JobList {
