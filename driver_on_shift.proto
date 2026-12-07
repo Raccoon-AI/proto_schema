@@ -50,15 +50,16 @@ message DriverOnShift {
   // Set only by ForceCompleteDriverOnShift: the incident that ended the shift
   // ahead of its work (a shift-level type, with the dispatcher's explanation).
   optional DriverIncident force_complete_incident = 31 [json_name = "force_complete_incident"];
-  // tw_start_at / tw_end_at are the fixed window. plan_* is where the shift now is
-  // planned because the truck is still out on an earlier shift: the ETA updater moves it
-  // later while that shift runs late, but only within the window. Unset while the window
-  // holds; cleared when the window is edited. Set only by the server, on planned
-  // (NOT_APPROVED) shifts. Once tw_end_at passes, an unstarted planned shift is cancelled.
-  optional google.protobuf.Timestamp plan_start_at = 33 [json_name = "plan_start_at"];
-  optional google.protobuf.Timestamp plan_end_at = 34 [json_name = "plan_end_at"];
   // Declared consignment-note fact: fuel (ГСМ) used over the shift, in litres.
   optional double fuel_litres = 32 [json_name = "fuel_litres"];
+  // tw_start_at / tw_end_at are the fixed window. plan_* is where the shift is now planned
+  // because its truck is busy past tw_start_at: the ETA updater sets it from when the
+  // truck is free (by the driver's facts), only within the window, and clears it once the
+  // truck is free by tw_start_at. Cleared when the window is edited. Set only by the
+  // server, on planned (NOT_APPROVED) shifts. Once tw_end_at passes, an unstarted planned
+  // shift is cancelled.
+  optional google.protobuf.Timestamp plan_start_at = 33 [json_name = "plan_start_at"];
+  optional google.protobuf.Timestamp plan_end_at = 34 [json_name = "plan_end_at"];
 
   required google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];
   optional google.protobuf.Timestamp updated_at = 102 [json_name = "updated_at"];
