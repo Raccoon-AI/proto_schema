@@ -81,6 +81,10 @@ message CorrectPhotoContainerNameRequest {
   // Unset or empty: the photo shows no container, its events are voided.
   optional string container_name = 3 [json_name = "container_name"];
   optional string reason = 4 [json_name = "reason"];
+  // The type of the container created when container_name names a number no container has yet
+  // (the dispatcher checks it before sending). Ignored when the container exists. Unset: the
+  // job's group type, else the owner's first type.
+  optional uint64 container_type_id = 5 [json_name = "container_type_id"];
 }
 
 service JobService {
