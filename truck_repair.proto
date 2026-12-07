@@ -1,0 +1,43 @@
+syntax = "proto2";
+package raccoonai;
+
+import "file_upload.proto";
+import "google/protobuf/timestamp.proto";
+import "truck.proto";
+import "user.proto";
+
+option go_package = "./pb";
+
+// How hard a repair is, which is how long it takes: the «Срок ремонта» a dispatcher picks.
+enum TruckRepairKind {
+  TRUCK_REPAIR_KIND_UNDEFINED = 0;
+  TRUCK_REPAIR_KIND_SIMPLE = 1;
+  TRUCK_REPAIR_KIND_REGULAR = 2;
+  TRUCK_REPAIR_KIND_COMPLEX = 3;
+}
+
+// One repair of one truck («Ремонтный лист»): open while end_at is unset, at most one open per truck.
+// Distinct from DriverIncident, a driver's report of a problem. Stored in the truck_repair table, whose legacy
+// NOT NULL event column the server fills with TRUCK_INCIDENT_EVENT_TRUCK_MALFUNCTION (see truck_incident.proto).
+message TruckRepair {
+  required uint64 id = 1 [json_name = "id"];
+  required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
+  required uint64 author_id = 3 [json_name = "author_id"];
+  required uint64 truck_id = 4 [json_name = "truck_id"];
+  // The truck's current or latest shift when it was sent, and that shift's driver.
+  optional uint64 shift_id = 5 [json_name = "shift_id"];
+  optional uint64 driver_id = 6 [json_name = "driver_id"];
+  // Unset on legacy rows the Python backend wrote without one.
+  optional TruckRepairKind repair_kind = 7 [json_name = "repair_kind"];
+  optional string reason = 8 [json_name = "reason"];
+  required google.protobuf.Timestamp start_at = 9 [json_name = "start_at"];
+  optional google.protobuf.Timestamp end_at = 10 [json_name = "end_at"];
+  // The repair's document (FILE_UPLOAD_TYPE_TRUCK_REPAIR).
+  optional uint64 document_id = 11 [json_name = "document_id"];
+  optional FileUpload document = 12 [json_name = "document"];
+  // The truck, author and driver, deleted ones included: a repair keeps its history.
+  optional Truck truck = 13 [json_name = "truck"];
+  optional User author = 14 [json_name = "author"];
+  optional User driver = 15 [json_name = "driver"];
+  required google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];
+}

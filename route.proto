@@ -61,6 +61,8 @@ message Route {
   // stored. Unset when the route is not CREATED or no price-list cell matches
   // the stand and shift; clients hide the badge rather than show 0.
   optional uint64 expected_reward = 34 [json_name = "expected_reward"];
+  // Declared consignment-note fact: fuel (ГСМ) used on the trip, in litres.
+  optional double fuel_litres = 35 [json_name = "fuel_litres"];
 
   required google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];
   optional google.protobuf.Timestamp updated_at = 102 [json_name = "updated_at"];
