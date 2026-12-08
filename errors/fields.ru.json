@@ -70,7 +70,8 @@
   "trips": "Рейсы",
   "truck": "Машина",
   "truck_id": "Машина",
-  "truck_incident": "Инцидент машины",
+  "truck_incident": "Ремонтный лист (устар.)",
+  "truck_repair": "Ремонтный лист",
   "truck_number": "Номер машины",
   "team": "Команда",
   "truck_type": "Тип машины",
@@ -107,5 +108,11 @@
   "note": "Заметка",
   "pin": "PIN-код",
   "level": "Уровень",
-  "target_id": "Клиент или пользователь"
+  "target_id": "Клиент или пользователь",
+  "repair_kind": "Сложность ремонта",
+  "custom_driver_incident_type_id": "Свой тип инцидента",
+  "files": "Файлы",
+  "closes_job": "Закрывает задание",
+  "retries_pickup": "Повторная попытка",
+  "photos_required": "Фото обязательно"
 }
