@@ -93,6 +93,7 @@
   "valid_from": "Действует с",
   "valid_to": "Действует до",
   "rules": "График",
+  "schedule_id": "График",
   "schedule": "График",
   "status": "Статус",
   "pickup_location_type_id": "Тип площадки",

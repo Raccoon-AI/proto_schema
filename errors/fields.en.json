@@ -93,6 +93,7 @@
   "valid_from": "Valid from",
   "valid_to": "Valid until",
   "rules": "Schedule",
+  "schedule_id": "Schedule",
   "schedule": "Schedule",
   "status": "Status",
   "pickup_location_type_id": "Pickup location type",

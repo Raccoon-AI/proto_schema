@@ -34,8 +34,9 @@ message TruckRepairList {
 message SendTruckToRepairRequest {
   required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
   required uint64 truck_id = 2 [json_name = "truck_id"];
-  // UNDEFINED is rejected.
-  required TruckRepairKind repair_kind = 3 [json_name = "repair_kind"];
+  // Required: unset or UNDEFINED is rejected by the server with a field-named error
+  // (optional here so the request reaches that check instead of failing to parse).
+  optional TruckRepairKind repair_kind = 3 [json_name = "repair_kind"];
   // At most 1000 characters (checked by the server).
   optional string reason = 4 [json_name = "reason"];
   optional File document = 5 [json_name = "document"];
