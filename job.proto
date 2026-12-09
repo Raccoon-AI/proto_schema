@@ -21,6 +21,8 @@ option go_package = "./pb";
 message JobContainer {
   required uint64 container_id = 1 [json_name = "container_id"];
   // Unset or undefined: COLLECTED, except on the add job types, where it is DELIVERED.
+  // Events a job type takes (as the driver's photos record them): add: DELIVERED; remove: COLLECTED;
+  // replace: both, so the new bunker must be sent as DELIVERED explicitly; other types take no containers.
   optional ContainerTrackingEvent event = 2 [json_name = "event"];
 }
 
