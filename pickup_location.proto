@@ -115,6 +115,7 @@ message ContainerGroupJobTypeLink {
   required uint64 container_group_id = 1 [json_name = "container_group_id"];
   required JobType job_type = 2 [json_name = "job_type"];
   optional uint32 step_idx = 3 [json_name = "step_idx"]; // display position in the group's list
+  optional uint64 schedule_id = 4 [json_name = "schedule_id"]; // unset: "Без графика", requests only
 }
 
 message PickupLocationGroup {
