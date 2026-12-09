@@ -309,9 +309,6 @@ service DriverService {
 
   // ******** Route Related RPCs *********** //
   rpc AssignedRoutes(EmptyMessageRequest) returns (RouteList) {}
-  // history of routes assigned to driver
-  // TODO: deprecate once the driver apps use GetHistoryRouteItems and GetHistoryRoute.
-  rpc GetRouteHistory(DateTimeFilter) returns (RouteList) {}
   // The driver's finished routes that ended within [from, to], the latest first, without their jobs.
   // A route ends at fact_end_at, else plan_end_at. `to` is inclusive, through the end of its
   // second: ask for a month as [1st 00:00:00, last day 23:59:59], not up to the next 1st.
