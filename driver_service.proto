@@ -4,6 +4,8 @@ package raccoonai;
 import "container.proto";
 import "driver_incident.proto";
 import "driver_on_shift.proto";
+import "driver_price_list.proto";
+import "enums.proto";
 import "file_upload.proto";
 import "general.proto";
 import "google/protobuf/timestamp.proto";
@@ -158,6 +160,56 @@ message PlannedShiftList {
   repeated PlannedShift planned_shifts = 1 [json_name = "planned_shifts"];
 }
 
+// One finished route of the driver's history, without its jobs.
+message RouteHistoryItem {
+  required uint64 id = 1 [json_name = "id"];
+  required RouteStatus status = 2 [json_name = "status"];
+  // Unset on a route without a category (the column is nullable).
+  optional RouteCategory route_category = 3 [json_name = "route_category"];
+  optional google.protobuf.Timestamp plan_start_at = 4 [json_name = "plan_start_at"];
+  optional google.protobuf.Timestamp plan_end_at = 5 [json_name = "plan_end_at"];
+  optional google.protobuf.Timestamp fact_start_at = 6 [json_name = "fact_start_at"];
+  optional google.protobuf.Timestamp fact_end_at = 7 [json_name = "fact_end_at"];
+  required google.protobuf.Timestamp created_at = 8 [json_name = "created_at"];
+  // What the route paid; unset when it was not priced.
+  optional uint64 reward = 9 [json_name = "reward"];
+  // Jobs on the route, of any status.
+  required uint32 jobs_count = 10 [json_name = "jobs_count"];
+  // Of them, the jobs with status COMPLETED.
+  required uint32 completed_jobs_count = 11 [json_name = "completed_jobs_count"];
+  // Day or night as the pay counts it: the shift the route was priced on, else
+  // its start against the organization's night window. Unset when the
+  // organization has no night window or the route has no start.
+  optional DriverPriceListShift shift = 12 [json_name = "shift"];
+  // The shift the route was driven on: routes of one shift share it.
+  required uint64 driver_on_shift_id = 13 [json_name = "driver_on_shift_id"];
+  // Plate number of the shift's truck.
+  optional string truck_plate = 14 [json_name = "truck_plate"];
+  // Of jobs_count, the jobs with status NOT_COMPLETED (невывоз).
+  required uint32 not_completed_jobs_count = 15 [json_name = "not_completed_jobs_count"];
+  // m³ taken on the route: the sum of its jobs' fact_total_volume. Unset when no job has one.
+  optional double fact_volume = 16 [json_name = "fact_volume"];
+  // m³ the route was to take: for each job that is not cancelled, its containers
+  // (the job's number, else its group's) times the group's container type volume.
+  // Unset when no job has the data.
+  optional double plan_volume = 17 [json_name = "plan_volume"];
+}
+
+message RouteHistoryItemList {
+  repeated RouteHistoryItem routes = 1 [json_name = "routes"];
+  // The driver has a finished route that ended before `from`.
+  required bool has_older = 2 [json_name = "has_older"];
+}
+
+// One finished route of the driver's history with its jobs.
+message HistoryRoute {
+  // Without driver_on_shift. Each job carries its pickup_location, container_group
+  // and service_receiver with only their required fields; destination_location is whole.
+  required Route route = 1 [json_name = "route"];
+  // The incidents reported on the route's jobs (job_id is set), the oldest first, without files.
+  repeated DriverIncident incidents = 2 [json_name = "incidents"];
+}
+
 service DriverService {
   rpc MyShift(EmptyMessageRequest) returns (DriverOnShift) {}
   rpc MyShiftSchedule(MyShiftScheduleRequest) returns (DriverShiftSchedule) {}
@@ -258,7 +310,15 @@ service DriverService {
   // ******** Route Related RPCs *********** //
   rpc AssignedRoutes(EmptyMessageRequest) returns (RouteList) {}
   // history of routes assigned to driver
+  // TODO: deprecate once the driver apps use GetHistoryRouteItems and GetHistoryRoute.
   rpc GetRouteHistory(DateTimeFilter) returns (RouteList) {}
+  // The driver's finished routes that ended within [from, to], the latest first, without their jobs.
+  // A route ends at fact_end_at, else plan_end_at. `to` is inclusive, through the end of its
+  // second: ask for a month as [1st 00:00:00, last day 23:59:59], not up to the next 1st.
+  rpc GetHistoryRouteItems(DateTimeFilter) returns (RouteHistoryItemList) {}
+  // One finished route of the driver's history with its jobs and their incidents.
+  // NOT_FOUND when the route is not the caller's or not finished.
+  rpc GetHistoryRoute(IdRequest) returns (HistoryRoute) {}
   // update container's location
   rpc UpdateContainerLocation(ContainerStatusUpdate) returns (MessageResponse) {}
 
