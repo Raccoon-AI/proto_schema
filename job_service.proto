@@ -1,9 +1,9 @@
 syntax = "proto2";
 package raccoonai;
 
+import "container.proto";
 import "enums.proto";
 import "file_upload.proto";
-import "container.proto";
 import "general.proto";
 import "job.proto";
 
