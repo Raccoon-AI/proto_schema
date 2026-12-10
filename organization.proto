@@ -119,6 +119,6 @@ message MyPermissions {
   repeated ResourcePermission permissions = 2 [json_name = "permissions"]; // only resources the caller holds something on; admin / DaaS: manager on all
 }
 message ResourcePermission {
-  required string resource = 1 [json_name = "resource"]; // "job", "truck", … — permify.StandardResources
+  required string resource_type = 1 [json_name = "resource_type"]; // "job", "truck", … — permify.StandardResources
   required string access_level = 2 [json_name = "access_level"]; // "viewer" | "editor" | "manager", the highest held
 }
