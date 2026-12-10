@@ -26,6 +26,16 @@ message JobContainer {
   // driver may collect or deliver other containers, and the photos are what actually happened. The
   // dispatcher normally names only the containers to collect; an add job may carry just a count.
   optional ContainerTrackingEvent event = 2 [json_name = "event"];
+  // Read-only; filled on reads, ignored on create and update.
+  optional JobContainerInfo container = 3 [json_name = "container"];
+}
+
+// The number and type of a job's container. Not Container: container.proto imports this file.
+message JobContainerInfo {
+  required uint64 id = 1 [json_name = "id"];
+  required string name = 2 [json_name = "name"];
+  required uint64 type_id = 3 [json_name = "type_id"];
+  optional ContainerType type = 4 [json_name = "type"];
 }
 
 // Wrapper so that "not sent" and "clear" differ on update.

@@ -3,8 +3,12 @@ package raccoonai;
 
 import "container.proto";
 import "container_group.proto";
+import "contract.proto";
 import "enums.proto";
 import "general.proto";
+import "google/protobuf/timestamp.proto";
+import "organization.proto";
+import "pickup_location.proto";
 
 option go_package = "./pb";
 
@@ -156,6 +160,8 @@ message ContainerListRequest {
   repeated ContainerTrackingEvent last_events = 8 [json_name = "last_events"];
   // Drivers who serviced the container last, resolved through its last job.
   repeated uint64 driver_ids = 9 [json_name = "driver_ids"];
+  // Only the containers not confirmed yet (confirmed_at unset).
+  optional bool only_unconfirmed = 10 [json_name = "only_unconfirmed"];
 }
 
 // A container's history, newest first, voided events included.
@@ -171,6 +177,48 @@ message ContainerEventVoidRequest {
   required uint64 id = 1 [json_name = "id"];
   required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
   optional string reason = 3 [json_name = "reason"];
+}
+
+// Stays: a container's time at one place, from a DELIVERED event to the next event.
+message ContainerStayListRequest {
+  required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
+  // Period, half-open [from, to).
+  required google.protobuf.Timestamp from = 2 [json_name = "from"];
+  required google.protobuf.Timestamp to = 3 [json_name = "to"];
+  repeated uint64 service_receiver_ids = 4 [json_name = "service_receiver_ids"];
+  repeated uint64 pickup_location_ids = 5 [json_name = "pickup_location_ids"];
+  repeated uint64 container_ids = 6 [json_name = "container_ids"];
+  // Only stays with at least this many days in the period.
+  optional double min_days = 7 [json_name = "min_days"];
+  // Paging, as ListContainers.
+  optional ListFilter list_filter = 8 [json_name = "list_filter"];
+}
+
+message ContainerStay {
+  required uint64 container_id = 1 [json_name = "container_id"];
+  // With type.
+  optional Container container = 2 [json_name = "container"];
+  optional uint64 pickup_location_id = 3 [json_name = "pickup_location_id"];
+  optional PickupLocation pickup_location = 4 [json_name = "pickup_location"];
+  // From the delivering job; unset for a manual event.
+  optional uint64 service_receiver_id = 5 [json_name = "service_receiver_id"];
+  optional Organization service_receiver = 6 [json_name = "service_receiver"];
+  optional uint64 contract_id = 7 [json_name = "contract_id"];
+  optional Contract contract = 8 [json_name = "contract"];
+  required google.protobuf.Timestamp delivered_at = 9 [json_name = "delivered_at"];
+  // The stay starts at an INFERRED event: the start is approximate.
+  required bool delivery_assumed = 10 [json_name = "delivery_assumed"];
+  // Unset: still there.
+  optional google.protobuf.Timestamp ended_at = 11 [json_name = "ended_at"];
+  // COLLECTED, or DELIVERED elsewhere.
+  optional ContainerTrackingEvent ended_by = 12 [json_name = "ended_by"];
+  required double days_in_period = 13 [json_name = "days_in_period"];
+  optional uint64 delivered_job_id = 14 [json_name = "delivered_job_id"];
+}
+
+message ContainerStayList {
+  repeated ContainerStay items = 1 [json_name = "items"];
+  required uint64 total = 2 [json_name = "total"];
 }
 
 service ContainerService {
@@ -210,4 +258,7 @@ service ContainerService {
   // Container history
   rpc ListContainerEvents(ContainerEventListRequest) returns (ContainerEventList) {}
   rpc VoidContainerEvent(ContainerEventVoidRequest) returns (MessageResponse) {}
+
+  // Container stays in a period, longest first.
+  rpc ListContainerStays(ContainerStayListRequest) returns (ContainerStayList) {}
 }
