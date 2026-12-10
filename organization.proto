@@ -110,3 +110,15 @@ message AccessibleOrganizationListRequest {
   // gives an empty list.
   optional uint64 holding_of = 3 [json_name = "holding_of"];
 }
+
+message MyPermissionsRequest {
+  optional uint64 organization_id = 1 [json_name = "organization_id"]; // default: the caller's own organization
+}
+message MyPermissions {
+  required uint64 organization_id = 1 [json_name = "organization_id"];
+  repeated ResourcePermission permissions = 2 [json_name = "permissions"]; // only resources the caller holds something on; admin / DaaS: manager on all
+}
+message ResourcePermission {
+  required string resource = 1 [json_name = "resource"]; // "job", "truck", … — permify.StandardResources
+  required string access_level = 2 [json_name = "access_level"]; // "viewer" | "editor" | "manager", the highest held
+}
