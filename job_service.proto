@@ -1,6 +1,7 @@
 syntax = "proto2";
 package raccoonai;
 
+import "ai_verification.proto";
 import "enums.proto";
 import "file_upload.proto";
 import "general.proto";
@@ -48,12 +49,24 @@ message JobListRequest {
   optional bool executed_only = 20 [json_name = "executed_only"];
   // Only jobs of these container groups, ANDed with the other filters; empty = no filter. Servers before this field ignore it.
   repeated uint64 container_group_ids = 21 [json_name = "container_group_ids"];
+  // true → each job carries ai_verification (unset when no check has run).
+  optional bool include_ai_verification = 22 [json_name = "include_ai_verification"];
+  // Only jobs whose verdict asks for a human review (non-empty
+  // human_review_reasons). False is ignored, as in AiVerificationListRequest.
+  // Works without include_ai_verification.
+  optional bool ai_needs_human_review = 23 [json_name = "ai_needs_human_review"];
+  // Score ranges on the job's verdict, as in AiVerificationListRequest; a job
+  // with no verdict, or with that score unset, does not match.
+  repeated AiVerificationScoreFilter ai_score_filters = 24 [json_name = "ai_score_filters"];
 }
 
 message JobRequest {
   required uint64 id = 1 [json_name = "id"];
   required uint64 service_receiver_id = 2 [json_name = "service_receiver_id"];
   required uint64 service_provider_id = 3 [json_name = "service_provider_id"];
+  // GetJobById only: true → the job carries ai_verification (unset when no
+  // check has run). Other RPCs taking JobRequest ignore it.
+  optional bool include_ai_verification = 4 [json_name = "include_ai_verification"];
 }
 
 message OperationTwJobListRequest {
