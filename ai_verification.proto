@@ -23,6 +23,17 @@ message AiPhotoOverlayMetadata {
   // the transcription verbatim when it could not be parsed into fields.
   // Tolerate any key set, including an empty object.
   optional google.protobuf.Struct metadata = 3 [json_name = "metadata"];
+  // Construction-bunker (CO) jobs only; unset or empty for every other job.
+  // The large painted bunker number, 3 digits or fewer, as painted: leading
+  // zeros kept ("007"), "?" for each digit the model could not read ("?68").
+  // Unset when the photo shows none.
+  optional string container_number = 4 [json_name = "container_number"];
+  // The 4-digit inventory number from the "Инвентарный № контейнера" label.
+  // Same rules as container_number.
+  optional string container_serial = 5 [json_name = "container_serial"];
+  // Problems seen on this photo: "missing_mesh", "number_hidden",
+  // "number_dirty". Empty when none.
+  repeated string issues = 6 [json_name = "issues"];
 }
 
 // The AI verification verdicts of one job, read-only: rows are written by the
