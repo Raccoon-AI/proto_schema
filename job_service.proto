@@ -91,9 +91,9 @@ message CorrectPhotoContainerNameRequest {
 // The dispatcher adds a container the job collected, by number, at the shift review.
 message AddJobContainerRequest {
   required uint64 job_id = 1 [json_name = "job_id"];
-  // An unknown number creates the container.
+  // An unknown number creates the container. Either way the container is confirmed.
   required string container_name = 2 [json_name = "container_name"];
-  // For a new container, as CorrectPhotoContainerName.
+  // For a new container, as CorrectPhotoContainerName. Ignored when the container exists.
   optional uint64 container_type_id = 3 [json_name = "container_type_id"];
   optional string reason = 4 [json_name = "reason"];
 }
@@ -119,5 +119,6 @@ service JobService {
   // events. Needs can_edit on the job.
   rpc CorrectPhotoContainerName(CorrectPhotoContainerNameRequest) returns (MessageResponse) {}
   // Adds a COLLECTED event for a container named by number. Needs can_edit on the job.
+  // Idempotent: when the job already collected that container, returns the existing event.
   rpc AddJobContainer(AddJobContainerRequest) returns (ContainerEvent) {}
 }

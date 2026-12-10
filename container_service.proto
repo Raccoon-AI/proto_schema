@@ -188,7 +188,7 @@ message ContainerStayListRequest {
   repeated uint64 service_receiver_ids = 4 [json_name = "service_receiver_ids"];
   repeated uint64 pickup_location_ids = 5 [json_name = "pickup_location_ids"];
   repeated uint64 container_ids = 6 [json_name = "container_ids"];
-  // Only stays with at least this many days in the period.
+  // Only stays with at least this many days in the period. total counts after this filter.
   optional double min_days = 7 [json_name = "min_days"];
   // Paging, as ListContainers.
   optional ListFilter list_filter = 8 [json_name = "list_filter"];
@@ -205,6 +205,7 @@ message ContainerStay {
   optional Organization service_receiver = 6 [json_name = "service_receiver"];
   optional uint64 contract_id = 7 [json_name = "contract_id"];
   optional Contract contract = 8 [json_name = "contract"];
+  // The real delivery time, not cut to the period.
   required google.protobuf.Timestamp delivered_at = 9 [json_name = "delivered_at"];
   // The stay starts at an INFERRED event: the start is approximate.
   required bool delivery_assumed = 10 [json_name = "delivery_assumed"];
@@ -212,6 +213,7 @@ message ContainerStay {
   optional google.protobuf.Timestamp ended_at = 11 [json_name = "ended_at"];
   // COLLECTED, or DELIVERED elsewhere.
   optional ContainerTrackingEvent ended_by = 12 [json_name = "ended_by"];
+  // Fractional days of the stay inside [from, min(to, now)), not rounded.
   required double days_in_period = 13 [json_name = "days_in_period"];
   optional uint64 delivered_job_id = 14 [json_name = "delivered_job_id"];
 }
@@ -259,6 +261,6 @@ service ContainerService {
   rpc ListContainerEvents(ContainerEventListRequest) returns (ContainerEventList) {}
   rpc VoidContainerEvent(ContainerEventVoidRequest) returns (MessageResponse) {}
 
-  // Container stays in a period, longest first.
+  // Container stays in a period, longest first; ties by delivered_at, container, event.
   rpc ListContainerStays(ContainerStayListRequest) returns (ContainerStayList) {}
 }
