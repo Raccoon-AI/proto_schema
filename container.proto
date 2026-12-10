@@ -2,6 +2,7 @@ syntax = "proto2";
 package raccoonai;
 
 import "container_group.proto";
+import "enums.proto";
 import "general.proto";
 import "google/protobuf/timestamp.proto";
 import "job.proto";
@@ -16,12 +17,6 @@ enum ContainerStatus {
   CONTAINER_STATUS_UNDEFINED = 0;
   CONTAINER_STATUS_INACTIVE = 1;
   CONTAINER_STATUS_ACTIVE = 2;
-}
-
-enum ContainerTrackingEvent {
-  CONTAINER_TRACKING_EVENT_UNDEFINED = 0;
-  CONTAINER_TRACKING_EVENT_DELIVERED = 1;
-  CONTAINER_TRACKING_EVENT_COLLECTED = 2;
 }
 
 // Where a container event came from.
