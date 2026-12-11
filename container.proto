@@ -30,6 +30,8 @@ enum ContainerEventSource {
   CONTAINER_EVENT_SOURCE_MANUAL = 3;
   // Restored from the photos and container state that predate the event log.
   CONTAINER_EVENT_SOURCE_BACKFILL = 4;
+  // Assumed delivery created by the system (R7).
+  CONTAINER_EVENT_SOURCE_INFERRED = 5;
 }
 
 // One entry of a container's history. A container's pickup_location_id,

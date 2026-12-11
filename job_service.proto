@@ -1,6 +1,7 @@
 syntax = "proto2";
 package raccoonai;
 
+import "container.proto";
 import "enums.proto";
 import "file_upload.proto";
 import "general.proto";
@@ -87,6 +88,19 @@ message CorrectPhotoContainerNameRequest {
   optional uint64 container_type_id = 5 [json_name = "container_type_id"];
 }
 
+// The dispatcher adds a container the job collected, by number, at the shift review.
+message AddJobContainerRequest {
+  required uint64 job_id = 1 [json_name = "job_id"];
+  // An unknown number creates the container. Either way the container is confirmed.
+  required string container_name = 2 [json_name = "container_name"];
+  // For a new container, as CorrectPhotoContainerName. Ignored when the container exists.
+  optional uint64 container_type_id = 3 [json_name = "container_type_id"];
+  optional string reason = 4 [json_name = "reason"];
+  // DELIVERED or COLLECTED. Unset: by job type (an add job delivers, any other job
+  // collects).
+  optional ContainerTrackingEvent event = 5 [json_name = "event"];
+}
+
 service JobService {
   rpc CreateJob(JobCreate) returns (Job) {}
   rpc GetJobById(JobRequest) returns (Job) {}
@@ -107,4 +121,8 @@ service JobService {
   // Changes the container number on a job photo; no number voids the photo's
   // events. Needs can_edit on the job.
   rpc CorrectPhotoContainerName(CorrectPhotoContainerNameRequest) returns (MessageResponse) {}
+  // Adds a container event (by default by job type) for a container named by number.
+  // Needs can_edit on the job.
+  // Idempotent: when the job already has that event for the container, returns it.
+  rpc AddJobContainer(AddJobContainerRequest) returns (ContainerEvent) {}
 }
