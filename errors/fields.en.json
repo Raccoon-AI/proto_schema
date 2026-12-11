@@ -32,6 +32,7 @@
   "file_upload": "File",
   "from_to": "Period",
   "id": "Identifier",
+  "incident_type": "Incident type",
   "job": "Job",
   "job_category": "Job category",
   "job_id": "Job",

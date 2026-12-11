@@ -94,6 +94,9 @@ enum JobMetric {
   JOB_METRIC_REVENUE = 1; // SUM(job_tariff) of completed jobs, bucketed by completion day
   JOB_METRIC_ORDERED = 2; // COUNT of non-cancelled jobs, bucketed by created day
   JOB_METRIC_COMPLETED = 3; // COUNT of completed jobs, bucketed by completion day
+  // SUM of incident penalties not waived (DriverIncident.penalty_amount), bucketed by
+  // the incident's day. Its own line, not part of REVENUE.
+  JOB_METRIC_PENALTY = 4;
 }
 
 // JobTotal keys a job list's "totals" facet: not a breakdown but what every job the
@@ -623,6 +626,7 @@ enum BillingUnit {
   BILLING_UNIT_CUBIC_METER = 1; // за м³: the volume taken
   BILLING_UNIT_TON = 2; // за тонну: the weight taken
   BILLING_UNIT_JOB_COMPLETED = 3; // за факт вывоза: once per completed job
+  BILLING_UNIT_INCIDENT = 4; // за инцидент: penalty rows and PENALTY cards only
 }
 
 // What a tariff card prices.
@@ -630,6 +634,7 @@ enum TariffCardType {
   TARIFF_CARD_TYPE_UNDEFINED = 0;
   TARIFF_CARD_TYPE_JOB = 1; // a job type, per billing unit
   TARIFF_CARD_TYPE_RENT = 2; // bunker rent, per bunker; no job type, no unit
+  TARIFF_CARD_TYPE_PENALTY = 3; // an incident type, per incident; unit INCIDENT
 }
 
 // Moved from container.proto so job.proto can use it (same package, wire-compatible).

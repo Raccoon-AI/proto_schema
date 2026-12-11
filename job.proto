@@ -83,6 +83,9 @@ message Job {
   // What job_tariff is charged per, copied from the contract when the job was
   // priced from it. Unset: job_tariff is the job's whole price (jobs before units).
   optional BillingUnit job_tariff_unit = 61 [json_name = "job_tariff_unit"];
+  // Penalties of the job's incidents not waived (тенге), apart from job_tariff: the
+  // registry's «Итого» adds them. Unset: none. Read-only.
+  optional uint64 penalty_amount = 66 [json_name = "penalty_amount"];
   optional bool is_pseudo = 32 [json_name = "is_pseudo"];
   optional google.protobuf.Timestamp gps_start_at = 33 [json_name = "gps_start_at"];
   optional google.protobuf.Timestamp gps_end_at = 34 [json_name = "gps_end_at"];
