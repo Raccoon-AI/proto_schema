@@ -15,4 +15,6 @@ service DriverIncidentService {
   rpc CreateCustomDriverIncidentType(CustomDriverIncidentTypeCreate) returns (CustomDriverIncidentType) {}
   // Renames, changes the settings, archives or restores.
   rpc UpdateCustomDriverIncidentType(CustomDriverIncidentTypeUpdate) returns (CustomDriverIncidentType) {}
+  // «Не начислять штраф»: the incident stops counting toward billing; returns it.
+  rpc WaiveIncidentPenalty(IncidentPenaltyWaiveRequest) returns (DriverIncident) {}
 }

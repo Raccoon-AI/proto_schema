@@ -1,6 +1,7 @@
 syntax = "proto2";
 package raccoonai;
 
+import "driver_incident.proto";
 import "enums.proto";
 import "file_upload.proto";
 import "general.proto";
@@ -47,12 +48,18 @@ message Contract {
 // A contract's price for one job type: a snapshot of a tariff card or a custom price.
 // One row per job type. A card row sends job_type + tariff_card_id; any amount or
 // unit it carries is ignored and the card's are copied.
+// A row prices a job type (job_type) or, as a penalty, an incident type
+// (incident_type): exactly one is set. A penalty row's unit is INCIDENT; a job row's
+// never is.
 message ContractTariff {
-  required JobType job_type = 1 [json_name = "job_type"];
+  optional JobType job_type = 1 [json_name = "job_type"];
   // тенге per unit. Both required on a custom row; a card row takes the card's.
   optional uint64 amount = 2 [json_name = "amount"];
   optional BillingUnit unit = 3 [json_name = "unit"];
   optional uint64 tariff_card_id = 4 [json_name = "tariff_card_id"]; // unset = «Произвольный тариф»
+  // Penalty rows only: any incident type but EXPIRED. The rows a contract carries are
+  // what its organization bills.
+  optional DriverIncidentType incident_type = 5 [json_name = "incident_type"];
 }
 
 // Wrapper so an update can tell "keep" (unset) from "clear" (set, no items).

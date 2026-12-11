@@ -80,10 +80,13 @@ message JobDetailRow {
   optional string receiver = 7 [json_name = "receiver"]; // service receiver org name
   optional uint64 tariff = 8 [json_name = "tariff"]; // COALESCE(NULLIF(contract.tariff,0), pickup.tariff)
   optional uint64 rent = 9 [json_name = "rent"]; // contract.rent_cost
-  optional uint64 total = 10 [json_name = "total"]; // job.job_tariff
+  // the job's revenue plus penalty
+  optional uint64 total = 10 [json_name = "total"];
   optional JobType type = 11 [json_name = "type"];
   optional double netto_kg = 12 [json_name = "netto_kg"];
   optional double volume_m3 = 13 [json_name = "volume_m3"];
+  // Penalties of the job's incidents not waived (тенге); already in total. Unset: none.
+  optional uint64 penalty = 14 [json_name = "penalty"];
 }
 
 message JobDetailsResponse {
