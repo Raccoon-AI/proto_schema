@@ -96,6 +96,9 @@ message AddJobContainerRequest {
   // For a new container, as CorrectPhotoContainerName. Ignored when the container exists.
   optional uint64 container_type_id = 3 [json_name = "container_type_id"];
   optional string reason = 4 [json_name = "reason"];
+  // DELIVERED or COLLECTED. Unset: by job type (an add job delivers, any other job
+  // collects).
+  optional ContainerTrackingEvent event = 5 [json_name = "event"];
 }
 
 service JobService {
@@ -118,7 +121,8 @@ service JobService {
   // Changes the container number on a job photo; no number voids the photo's
   // events. Needs can_edit on the job.
   rpc CorrectPhotoContainerName(CorrectPhotoContainerNameRequest) returns (MessageResponse) {}
-  // Adds a COLLECTED event for a container named by number. Needs can_edit on the job.
-  // Idempotent: when the job already collected that container, returns the existing event.
+  // Adds a container event (by default by job type) for a container named by number.
+  // Needs can_edit on the job.
+  // Idempotent: when the job already has that event for the container, returns it.
   rpc AddJobContainer(AddJobContainerRequest) returns (ContainerEvent) {}
 }

@@ -207,11 +207,13 @@ message ContainerStay {
   optional Contract contract = 8 [json_name = "contract"];
   // The real delivery time, not cut to the period.
   required google.protobuf.Timestamp delivered_at = 9 [json_name = "delivered_at"];
-  // The stay starts at an INFERRED event: the start is approximate.
+  // The stay starts at an INFERRED event, one second before its collection: the real start
+  // is unknown, so days_in_period is about 0. Show it as "assumed, duration unknown".
   required bool delivery_assumed = 10 [json_name = "delivery_assumed"];
   // Unset: still there.
   optional google.protobuf.Timestamp ended_at = 11 [json_name = "ended_at"];
-  // COLLECTED, or DELIVERED elsewhere.
+  // COLLECTED, or DELIVERED elsewhere. DELIVERED: the container left at an unknown time
+  // before that delivery, so ended_at is only the latest it can have left.
   optional ContainerTrackingEvent ended_by = 12 [json_name = "ended_by"];
   // Fractional days of the stay inside [from, min(to, now)), not rounded.
   required double days_in_period = 13 [json_name = "days_in_period"];
