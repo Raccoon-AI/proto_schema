@@ -15,13 +15,18 @@ message WhatsappMessage {
   optional string button_id = 4 [json_name = "button_id"];
   optional Contact contact = 5 [json_name = "contact"];
   optional google.protobuf.Timestamp created_at = 6 [json_name = "created_at"];
-  optional WhatsappMessageKind kind = 7 [json_name = "kind"];
+  optional WhatsappMessageType kind = 7 [json_name = "kind"];
   // Set on a dispatcher's message only.
   optional WhatsappMessageStatus status = 8 [json_name = "status"];
   // The dispatcher who wrote it; unset for the bot's and the client's messages.
   optional UserRef author = 9 [json_name = "author"];
   // The sender's idempotency key of a dispatcher's message.
   optional string client_message_id = 11 [json_name = "client_message_id"];
+  // On a media kind: our copy of the file. Unset when the download from Meta
+  // failed (the kind and the name still say what was sent).
+  optional string media_url = 12 [json_name = "media_url"];
+  // The file's name: a document's as the client named it, or as the dispatcher attached it.
+  optional string media_file_name = 13 [json_name = "media_file_name"];
 }
 
 message WhatsappMessageList {
