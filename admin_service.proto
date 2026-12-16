@@ -5,6 +5,7 @@ import "auth.proto";
 import "general.proto";
 import "organization.proto";
 import "user.proto";
+import "whatsapp_account.proto";
 
 option go_package = "./pb";
 
@@ -39,4 +40,11 @@ service AdminService {
   rpc DeleteRoute(IdRequest) returns (MessageResponse) {}
   // Container type: no live container, container group or truck capability row uses it.
   rpc DeleteContainerType(IdRequest) returns (MessageResponse) {}
+
+  // Providers' own WhatsApp accounts. One arrives UNLINKED after Meta's hosted signup.
+  rpc ListWhatsappAccounts(ListWhatsappAccountsRequest) returns (WhatsappAccountList) {}
+  // One live account per organization: ALREADY_EXISTS if the organization has another.
+  rpc LinkWhatsappAccount(LinkWhatsappAccountRequest) returns (WhatsappAccount) {}
+  // Back to UNLINKED: the organization's notifications use Raccoon's number again.
+  rpc UnlinkWhatsappAccount(IdRequest) returns (MessageResponse) {}
 }
