@@ -68,6 +68,14 @@ message DriverIncident {
   // second attempt at the order. False on a dispatcher's or the system's.
   optional bool closed_job = 15 [json_name = "closed_job"];
   optional bool retried_pickup = 16 [json_name = "retried_pickup"];
+
+  // The penalty billed to the client, in тенге, priced from the job's contract when
+  // the incident was recorded (later contract edits don't change it). Unset: not billed.
+  optional uint64 penalty_amount = 17 [json_name = "penalty_amount"];
+  // Set once a dispatcher waived the penalty («Штраф снят»); the amount stays for the record.
+  optional google.protobuf.Timestamp penalty_waived_at = 18 [json_name = "penalty_waived_at"];
+  optional string penalty_waive_reason = 19 [json_name = "penalty_waive_reason"];
+  optional UserRef penalty_waiver = 20 [json_name = "penalty_waiver"]; // who waived it
 }
 
 // An organization's own incident reason, kept like OrganizationLabel (owner, name
@@ -175,6 +183,18 @@ message JobIncidentCreateRequest {
   optional string explanation = 4 [json_name = "explanation"];
   // Required for CUSTOM: an active type of the job's provider.
   optional uint64 custom_driver_incident_type_id = 5 [json_name = "custom_driver_incident_type_id"];
+}
+
+// «Не начислять штраф»: waive one incident's penalty. Waiving a waived one is a no-op;
+// an incident without a penalty is rejected (failed precondition).
+message IncidentPenaltyWaiveRequest {
+  required uint64 incident_id = 1 [json_name = "incident_id"];
+  // The incident's owner and its job, as in JobIncidentCreateRequest: access is checked
+  // on them, and an incident of another owner or job is not found.
+  required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
+  // Required; at most 255 characters.
+  required string reason = 3 [json_name = "reason"];
+  required uint64 job_id = 4 [json_name = "job_id"];
 }
 
 message DriverIncidentListRequest {
