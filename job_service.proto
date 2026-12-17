@@ -72,16 +72,18 @@ message JobRequest {
 }
 
 message ListDayJobsRequest {
-  // The day's bounds, both inclusive, at most 48h apart.
+  // The day's bounds, both inclusive. A span over 48h (exactly 48h is allowed)
+  // or a reversed one is rejected with InvalidArgument.
   required google.protobuf.Timestamp from = 1 [json_name = "from"];
   required google.protobuf.Timestamp to = 2 [json_name = "to"];
-  // Expanded with their descendants, as in ListJobs.
+  // Required, expanded with their descendants as in ListJobs; empty is rejected.
   repeated uint64 service_provider_ids = 3 [json_name = "service_provider_ids"];
   repeated JobCategory job_categories = 4 [json_name = "job_categories"];
   repeated uint64 pickup_location_ids = 5 [json_name = "pickup_location_ids"];
-  // Today: also the runs planned the day before and still going, and the
-  // unassigned jobs created in the last 90 days whose deadline has passed,
-  // once their window (tw_start_at) has opened.
+  // Set by the caller when the day is its today (the server does not infer it):
+  // also the runs planned in the 24h before `from` and still going, and the
+  // unassigned jobs created in the 90 days before `to` whose deadline is before
+  // `from`, once their window (tw_start_at) has opened. Applied as is on any day.
   optional bool with_carry_over = 6 [json_name = "with_carry_over"];
 }
 
