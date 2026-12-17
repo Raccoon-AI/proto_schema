@@ -6,7 +6,8 @@ import "whatsapp_account.proto";
 
 option go_package = "./pb";
 
-// The caller's organization's own WhatsApp account. ADMIN and PROVIDER_OWNER only.
+// A provider's own WhatsApp account. ADMIN and PROVIDER_OWNER only;
+// a PROVIDER_OWNER sees only their organization's, ADMIN any.
 service WhatsappAccountService {
   // The organization's account, from the database. NOT_FOUND if none.
   rpc GetMyWhatsappAccount(GetMyWhatsappAccountRequest) returns (WhatsappAccount) {}
