@@ -1,0 +1,52 @@
+syntax = "proto2";
+package raccoonai;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "./pb";
+
+// A service provider's own Meta WhatsApp account, shared with Raccoon via Meta's hosted Embedded Signup.
+// Only READY sends notifications from the provider's number; any other status uses Raccoon's number.
+enum WhatsappAccountStatus {
+  WHATSAPP_ACCOUNT_STATUS_UNDEFINED = 0;
+  WHATSAPP_ACCOUNT_STATUS_UNLINKED = 1; // set up, waiting for a Raccoon admin to link it to an organization
+  WHATSAPP_ACCOUNT_STATUS_SETTING_UP = 2; // a setup step has not finished; see last_error
+  WHATSAPP_ACCOUNT_STATUS_PAYMENT_REQUIRED = 3; // no payment method in WhatsApp Manager
+  WHATSAPP_ACCOUNT_STATUS_READY = 4;
+  WHATSAPP_ACCOUNT_STATUS_DISCONNECTED = 5; // the provider removed Raccoon, or the token is no longer valid
+}
+
+// Read live from Meta by RefreshWhatsappAccount; not stored.
+message WhatsappAccountTemplate {
+  required string name = 1 [json_name = "name"];
+  required string language = 2 [json_name = "language"];
+  required string status = 3 [json_name = "status"]; // PENDING, APPROVED, REJECTED, PAUSED, DISABLED
+  optional string rejected_reason = 4 [json_name = "rejected_reason"];
+}
+
+message WhatsappAccount {
+  required uint64 id = 1 [json_name = "id"];
+  optional uint64 organization_id = 2 [json_name = "organization_id"]; // absent until linked
+  required string waba_id = 3 [json_name = "waba_id"];
+  optional string display_phone_number = 4 [json_name = "display_phone_number"];
+  optional string verified_name = 5 [json_name = "verified_name"];
+  required WhatsappAccountStatus status = 6 [json_name = "status"];
+  optional string last_error = 7 [json_name = "last_error"];
+  repeated uint32 health_error_codes = 8 [json_name = "health_error_codes"]; // Meta health_status codes, e.g. 141006
+  optional google.protobuf.Timestamp health_checked_at = 9 [json_name = "health_checked_at"];
+  repeated WhatsappAccountTemplate templates = 10 [json_name = "templates"]; // RefreshWhatsappAccount only
+  optional bool is_coexistence = 11 [json_name = "is_coexistence"]; // the number also stays on the WhatsApp Business app
+}
+
+message WhatsappAccountList {
+  repeated WhatsappAccount accounts = 1 [json_name = "accounts"];
+}
+
+message ListWhatsappAccountsRequest {
+  optional bool unlinked_only = 1 [json_name = "unlinked_only"];
+}
+
+message LinkWhatsappAccountRequest {
+  required uint64 account_id = 1 [json_name = "account_id"];
+  required uint64 organization_id = 2 [json_name = "organization_id"];
+}
