@@ -6,6 +6,7 @@ import "container.proto";
 import "enums.proto";
 import "file_upload.proto";
 import "general.proto";
+import "google/protobuf/timestamp.proto";
 import "job.proto";
 
 option go_package = "./pb";
@@ -70,6 +71,22 @@ message JobRequest {
   optional bool include_ai_verification = 4 [json_name = "include_ai_verification"];
 }
 
+message ListDayJobsRequest {
+  // The day's bounds, both inclusive. A span over 48h (exactly 48h is allowed)
+  // or a reversed one is rejected with InvalidArgument.
+  required google.protobuf.Timestamp from = 1 [json_name = "from"];
+  required google.protobuf.Timestamp to = 2 [json_name = "to"];
+  // Required, expanded with their descendants as in ListJobs; empty is rejected.
+  repeated uint64 service_provider_ids = 3 [json_name = "service_provider_ids"];
+  repeated JobCategory job_categories = 4 [json_name = "job_categories"];
+  repeated uint64 pickup_location_ids = 5 [json_name = "pickup_location_ids"];
+  // Set by the caller when the day is its today (the server does not infer it):
+  // also the runs planned in the 24h before `from` and still going, and the
+  // unassigned jobs created in the 90 days before `to` whose deadline is before
+  // `from`, once their window (tw_start_at) has opened. Applied as is on any day.
+  optional bool with_carry_over = 6 [json_name = "with_carry_over"];
+}
+
 message OperationTwJobListRequest {
   repeated uint64 service_provider_ids = 1 [json_name = "service_provider_ids"];
 }
@@ -120,6 +137,10 @@ service JobService {
   rpc UpdateJob(JobUpdate) returns (Job) {}
   rpc ListJobs(JobListRequest) returns (JobList) {}
   rpc ListOperationTimeWindowJobs(OperationTwJobListRequest) returns (JobList) {}
+  // The jobs of one day, as the admin dashboard counts them: by plan_start_at; a
+  // CREATED one, or a NOT_COMPLETED one without a plan, also by its deadline
+  // (tw_end_at, else created_at + 24h); CANCELLED never. Unpaginated.
+  rpc ListDayJobs(ListDayJobsRequest) returns (JobList) {}
   rpc CancelJob(JobRequest) returns (Job) {}
   rpc ForceCompleteJob(JobRequest) returns (Job) {}
   // A new attempt at a NOT_COMPLETED job's order, today at its hours; once per attempt.
