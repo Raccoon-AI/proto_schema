@@ -8,9 +8,15 @@ option go_package = "./pb";
 
 // The caller's organization's own WhatsApp account. ADMIN and PROVIDER_OWNER only.
 service WhatsappAccountService {
-  // The caller's organization's account, from the database. NOT_FOUND if none.
-  rpc GetMyWhatsappAccount(EmptyMessageRequest) returns (WhatsappAccount) {}
+  // The organization's account, from the database. NOT_FOUND if none.
+  rpc GetMyWhatsappAccount(GetMyWhatsappAccountRequest) returns (WhatsappAccount) {}
   // Re-runs unfinished setup steps and the health check; fills templates from Meta.
   // The account must belong to the caller's organization; ADMIN may refresh any.
   rpc RefreshWhatsappAccount(IdRequest) returns (WhatsappAccount) {}
+}
+
+message GetMyWhatsappAccountRequest {
+  // Unset: the caller's organization. ADMIN may name any organization;
+  // anyone else gets NOT_FOUND for an organization other than their own.
+  optional uint64 organization_id = 1 [json_name = "organization_id"];
 }
