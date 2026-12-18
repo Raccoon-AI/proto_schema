@@ -5,7 +5,7 @@ option go_package = "./pb";
 
 // Universal search (Spotlight). The order of values is the order of groups in the window.
 enum SearchEntityType {
-  SEARCH_ENTITY_TYPE_UNSPECIFIED = 0;
+  SEARCH_ENTITY_TYPE_UNDEFINED = 0;
   SEARCH_ENTITY_TYPE_TRUCK = 1;
   SEARCH_ENTITY_TYPE_DRIVER = 2;
   SEARCH_ENTITY_TYPE_CLIENT = 3;
@@ -19,7 +19,7 @@ enum SearchEntityType {
 
 // How a hit matched, strongest first.
 enum SearchMatchKind {
-  SEARCH_MATCH_KIND_UNSPECIFIED = 0;
+  SEARCH_MATCH_KIND_UNDEFINED = 0;
   SEARCH_MATCH_KIND_EXACT_ID = 1; // the identifier equals the query
   SEARCH_MATCH_KIND_PREFIX_ID = 2; // the identifier starts with the query
   SEARCH_MATCH_KIND_WORD_PREFIX = 3; // a word of the document starts with the first token
@@ -29,15 +29,16 @@ enum SearchMatchKind {
 
 // What the server took the query for.
 enum SearchInterpretation {
-  SEARCH_INTERPRETATION_TEXT = 0;
-  SEARCH_INTERPRETATION_BIN = 1; // 12 digits: BIN or IIN
-  SEARCH_INTERPRETATION_PHONE = 2;
-  SEARCH_INTERPRETATION_PLATE = 3;
-  SEARCH_INTERPRETATION_JOB = 4;
-  SEARCH_INTERPRETATION_ORDER = 5;
-  SEARCH_INTERPRETATION_ROUTE = 6;
-  SEARCH_INTERPRETATION_SHIFT = 7;
-  SEARCH_INTERPRETATION_DIGITS = 8;
+  SEARCH_INTERPRETATION_UNDEFINED = 0;
+  SEARCH_INTERPRETATION_TEXT = 1;
+  SEARCH_INTERPRETATION_BIN = 2; // 12 digits: BIN or IIN
+  SEARCH_INTERPRETATION_PHONE = 3;
+  SEARCH_INTERPRETATION_PLATE = 4;
+  SEARCH_INTERPRETATION_JOB = 5;
+  SEARCH_INTERPRETATION_ORDER = 6;
+  SEARCH_INTERPRETATION_ROUTE = 7;
+  SEARCH_INTERPRETATION_SHIFT = 8;
+  SEARCH_INTERPRETATION_DIGITS = 9;
 }
 
 message SearchRequest {
@@ -127,7 +128,7 @@ message ResolveSearchHitsResponse {
 }
 
 enum SearchEventType {
-  SEARCH_EVENT_TYPE_UNSPECIFIED = 0;
+  SEARCH_EVENT_TYPE_UNDEFINED = 0;
   SEARCH_EVENT_TYPE_OPENED = 1;
   SEARCH_EVENT_TYPE_QUERY_CHANGED = 2; // at most one per settled query
   SEARCH_EVENT_TYPE_RESULT_SELECTED = 3;
