@@ -173,7 +173,7 @@ enum ErrorCode {
   // entity: 1000 route, 1100 job, 1200 driver_on_shift, 1300 truck,
   // 1400 contract, 1500 pickup_location, 1600 organization, 1700 user/driver,
   // 1800 shift_plan, 1900 contact, 2000 driver_price_list,
-  // 2100 resource_access_grant, 2500 voip. 9000+ is client-side only.
+  // 2100 resource_access_grant, 2600 voip. 9000+ is client-side only.
   // Append-only: never rename an entry, never reuse a number.
 
   // route
