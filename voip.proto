@@ -53,7 +53,11 @@ message VoipTenantOnboardRequest {
   optional uint64 vox_account_id = 4 [json_name = "vox_account_id"];
   // A service-account key of the child account, used once to mint the
   // Provisioner's own key and then discarded. Required on the first call.
-  optional string bootstrap_credentials_json = 5 [json_name = "bootstrap_credentials_json"];
+  // Secret: never log it.
+  optional string bootstrap_credentials_json = 5 [
+    json_name = "bootstrap_credentials_json",
+    debug_redact = true
+  ];
   optional uint32 seat_limit = 6 [json_name = "seat_limit"];
   optional double low_balance_threshold = 7 [json_name = "low_balance_threshold"];
   optional string config = 8 [json_name = "config"];
