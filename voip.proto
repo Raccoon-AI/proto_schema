@@ -73,6 +73,14 @@ message VoipTenantList {
   optional int64 total_count = 2 [json_name = "total_count"];
 }
 
+// Role of an operator; copied into the Voximplant user's custom data.
+enum VoipOperatorRole {
+  VOIP_OPERATOR_ROLE_UNDEFINED = 0;
+  VOIP_OPERATOR_ROLE_AGENT = 1;
+  VOIP_OPERATOR_ROLE_SUPERVISOR = 2;
+  VOIP_OPERATOR_ROLE_ADMIN = 3;
+}
+
 // VoipOperator is a platform user linked to a Voximplant user of the
 // tenant application. One seat each.
 message VoipOperator {
@@ -83,8 +91,7 @@ message VoipOperator {
   // Fully qualified Voximplant login: op-<user_id>@<app>.<account>.voximplant.com
   required string login = 5 [json_name = "login"];
   optional string display_name = 6 [json_name = "display_name"];
-  // agent, supervisor or admin; copied into the Voximplant user's custom data.
-  required string role = 7 [json_name = "role"];
+  required VoipOperatorRole role = 7 [json_name = "role"];
   required bool active = 8 [json_name = "active"];
   optional google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];
 }
@@ -92,7 +99,12 @@ message VoipOperator {
 message VoipOperatorLinkRequest {
   required uint64 user_id = 1 [json_name = "user_id"];
   // Defaults to agent.
-  optional string role = 2 [json_name = "role"];
+  optional VoipOperatorRole role = 2 [json_name = "role"];
+}
+
+message VoipOperatorUnlinkRequest {
+  // The platform user, not the VoipOperator id.
+  required uint64 user_id = 1 [json_name = "user_id"];
 }
 
 message VoipOperatorListRequest {

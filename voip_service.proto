@@ -24,8 +24,8 @@ service VoipService {
   rpc ListOperators(VoipOperatorListRequest) returns (VoipOperatorList) {}
   // Creates the Voximplant user and takes a seat; fails at the seat limit.
   rpc LinkOperator(VoipOperatorLinkRequest) returns (VoipOperator) {}
-  // Blocks the Voximplant user and frees the seat. Takes the platform user id.
-  rpc UnlinkOperator(IdRequest) returns (MessageResponse) {}
+  // Blocks the Voximplant user and frees the seat.
+  rpc UnlinkOperator(VoipOperatorUnlinkRequest) returns (MessageResponse) {}
   // For the linked operator calling: the hash for loginWithOneTimeKey.
   rpc GetLoginHash(VoipLoginHashRequest) returns (VoipLoginHash) {}
 }
