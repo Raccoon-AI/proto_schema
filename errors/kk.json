@@ -172,7 +172,7 @@
   "ERROR_CODE_DRIVER_PRICE_LIST_MONTH_CLOSED": "{{month}} прайс-парағы жабық. Қолжетімді ең ерте ай — {{earliest}}",
   "ERROR_CODE_DRIVER_PRICE_LIST_APPEND_ONLY": "{{month}} прайс-парағы басталды, жолдарды тек қосуға болады. Стенд {{stand}}",
   "ERROR_CODE_DRIVER_PRICE_LIST_ALREADY_PRICED": "{{month}} прайс-парағында баға бар. Стенд {{stand}}",
-  "ERROR_CODE_DRIVER_PRICE_LIST_PRICE_OUT_OF_RANGE": "Есептелген баға {{price}} ₸ рұқсат етілген ауқымнан тыс (ең көбі {{max}}) — мөлшерлеме мен түнгі үстемені тексеріңіз",
+  "ERROR_CODE_DRIVER_PRICE_LIST_PRICE_OUT_OF_RANGE": "Есептелген баға {{price}} рұқсат етілген ауқымнан тыс (ең көбі {{max}}) — мөлшерлеме мен түнгі үстемені тексеріңіз",
   "ERROR_CODE_RESOURCE_ACCESS_GRANT_ROLE_NOT_APPLICABLE": "{{access_level}} қол жеткізу деңгейі {{organization_type}} түріндегі ұйымның {{resource}} үшін қолжетімсіз",
   "ERROR_CODE_WHATSAPP_REPLY_WINDOW_CLOSED": "Клиент 24 сағаттан астам жазбады: WhatsApp оған хабарлама жіберуге рұқсат бермейді",
   "ERROR_CODE_WHATSAPP_MEDIA_TOO_LARGE": "Файл WhatsApp рұқсат еткеннен үлкен ({{max}})",

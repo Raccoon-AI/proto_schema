@@ -69,7 +69,7 @@ message DriverIncident {
   optional bool closed_job = 15 [json_name = "closed_job"];
   optional bool retried_pickup = 16 [json_name = "retried_pickup"];
 
-  // The penalty billed to the client, in тенге, priced from the job's contract when
+  // The penalty billed to the client, in minor units of the provider currency, priced from the job's contract when
   // the incident was recorded (later contract edits don't change it). Unset: not billed.
   optional uint64 penalty_amount = 17 [json_name = "penalty_amount"];
   // Set once a dispatcher waived the penalty («Штраф снят»); the amount stays for the record.

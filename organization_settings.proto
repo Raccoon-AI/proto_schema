@@ -66,6 +66,28 @@ message FeatureFlags {
   repeated FeatureFlag flags = 1 [json_name = "flags"];
 }
 
+// How the organization measures. Storage is always metric; clients convert on display and input.
+enum UnitSystem {
+  UNIT_SYSTEM_UNDEFINED = 0;
+  UNIT_SYSTEM_METRIC = 1; // kg, t, m³, km
+  UNIT_SYSTEM_US_CUSTOMARY = 2; // lb, short tons, yd³, mi
+}
+
+// The market settings that apply to an organization: its own values, else the
+// nearest ancestor's (a client follows its provider), else the platform defaults
+// KZT / Asia/Almaty / METRIC / ru-KZ. Always fully populated.
+message OrganizationLocale {
+  // ISO 4217. Every money amount the organization sees is in minor units of it
+  // (1/100: tiyn, cents).
+  required string currency_code = 1 [json_name = "currency_code"];
+  // IANA zone. Calendar days, schedules, shift plans and analytics buckets are
+  // cut in it.
+  required string timezone = 2 [json_name = "timezone"];
+  required UnitSystem unit_system = 3 [json_name = "unit_system"];
+  // BCP 47 tag for number, date and currency formatting ("ru-KZ", "en-US").
+  required string locale = 4 [json_name = "locale"];
+}
+
 message OrganizationSettings {
   required uint64 id = 1 [json_name = "id"];
   optional string shift_departure_text = 3 [json_name = "shift_departure_text"];
@@ -84,6 +106,13 @@ message OrganizationSettings {
   optional DisabledJobTypes disabled_job_types = 17 [json_name = "disabled_job_types"];
   optional bool responsible_zone_enabled = 18 [json_name = "responsible_zone_enabled"]; // responsible zones apply to the organization and its subtree
   optional FeatureFlags feature_flags = 19 [json_name = "feature_flags"];
+  // The organization's own market settings; unset = inherited (see effective_locale).
+  optional string currency_code = 20 [json_name = "currency_code"];
+  optional string timezone = 21 [json_name = "timezone"];
+  optional UnitSystem unit_system = 22 [json_name = "unit_system"];
+  optional string locale = 23 [json_name = "locale"];
+  // What applies after inheritance and defaults; use this for display.
+  optional OrganizationLocale effective_locale = 24 [json_name = "effective_locale"];
 }
 
 message OrganizationSettingsCreate {
@@ -117,4 +146,11 @@ message OrganizationSettingsUpdate {
   optional DisposalSiteOrgIds disposal_site_org_ids = 13 [json_name = "disposal_site_org_ids"];
   optional bool responsible_zone_enabled = 15 [json_name = "responsible_zone_enabled"]; // admin only
   optional FeatureFlags feature_flags = 16 [json_name = "feature_flags"]; // admin only
+  // Admin only. Own market settings; "" clears one back to inherited.
+  // currency_code: ISO 4217 (3 letters); timezone: IANA name; locale: BCP 47.
+  // Changing the currency does not convert stored amounts.
+  optional string currency_code = 20 [json_name = "currency_code"];
+  optional string timezone = 21 [json_name = "timezone"];
+  optional UnitSystem unit_system = 22 [json_name = "unit_system"]; // UNDEFINED clears
+  optional string locale = 23 [json_name = "locale"];
 }

@@ -10,7 +10,7 @@ option go_package = "./pb";
 // (a cell) per (organization, month, pickup location, shift, disposal site or
 // unset for the pooled cell); rows are generated monthly by vrp_solver (source
 // MEDIAN / NIGHT_RATIO_FALLBACK) or seeded by a platform admin for stands with too
-// little history (source MANUAL_OVERRIDE). Prices are final KZT — the night
+// little history (source MANUAL_OVERRIDE). Prices are final amounts in minor units of the organization currency — the night
 // premium is already included.
 //
 // Naming: DriverPriceListEntry is a ledger row (admin surface).
@@ -68,8 +68,8 @@ message DriverPriceListCellAudit {
 // One priced (stand, shift) cell.
 message DriverPriceListCell {
   required uint64 id = 1 [json_name = "id"];
-  // Final KZT, premium included. Same unit and type as Route.reward.
-  required uint64 price_kzt = 2 [json_name = "price_kzt"];
+  // Final amount in minor units of the organization currency, premium included. Same unit and type as Route.reward.
+  required uint64 price = 2 [json_name = "price"];
   // First day (YYYY-MM-DD) of the month this cell was published for; may be
   // earlier than the requested month when the latest list still applies.
   required string month = 3 [json_name = "month"];
@@ -101,9 +101,9 @@ message DriverPriceList {
 }
 
 // Admin-only: seed or correct one cell. The admin enters the standard time,
-// not the price — price_kzt is derived exactly as the generator derives it,
-// std_seconds / 3600 × rate_kzt_per_std_hour × night_multiplier (night only),
-// rounded half to even like Python's round(). Display the price_kzt returned
+// not the price — price is derived exactly as the generator derives it,
+// std_seconds / 3600 × rate_per_std_hour × night_multiplier (night only),
+// rounded half to even like Python's round(). Display the price returned
 // in DriverPriceListEntry rather than recomputing it client-side.
 // The cell is stored with source MANUAL_OVERRIDE as the stand's pooled cell
 // (no disposal site). A (stand, shift) that already has a live cell in a
@@ -136,7 +136,7 @@ message DriverPriceListEntry {
   reserved 5;
   required DriverPriceListShift shift = 7 [json_name = "shift"];
   required uint64 std_seconds = 8 [json_name = "std_seconds"];
-  required uint64 price_kzt = 9 [json_name = "price_kzt"];
+  required uint64 price = 9 [json_name = "price"];
   required DriverPriceListSource source = 10 [json_name = "source"];
   required uint64 n_obs = 11 [json_name = "n_obs"];
   required uint64 window_months = 12 [json_name = "window_months"];
@@ -155,7 +155,7 @@ message OrganizationPricingSettings {
   required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
   required bool price_list_enabled = 2 [json_name = "price_list_enabled"];
   // Unset until the organization is enabled for price-list pay.
-  optional uint64 rate_kzt_per_std_hour = 3 [json_name = "rate_kzt_per_std_hour"];
+  optional uint64 rate_per_std_hour = 3 [json_name = "rate_per_std_hour"];
   required double night_multiplier = 4 [json_name = "night_multiplier"];
   required uint32 night_start_hour = 5 [json_name = "night_start_hour"];
   required uint32 night_end_hour = 6 [json_name = "night_end_hour"];

@@ -47,7 +47,7 @@ message Route {
   required RouteCategory route_category = 24 [json_name = "route_category"];
   repeated Job jobs = 25 [json_name = "jobs"];
   optional DriverOnShift driver_on_shift = 26 [json_name = "driver_on_shift"];
-  optional uint64 reward = 27 [json_name = "reward"];
+  optional uint64 reward = 27 [json_name = "reward"]; // minor units of the organization currency
   optional double design_duration = 28 [json_name = "design_duration"];
   optional ScaleRecord scale_record = 29 [json_name = "scale_record"];
   // Declared consignment-note facts, written only by ConsignmentNoteService.
@@ -261,7 +261,7 @@ message RouteTrip {
 // day. A new job is executed by the owner, whose route takes it.
 message CreateRoutesFromStopsRequest {
   required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
-  required google.protobuf.Timestamp date = 2 [json_name = "date"]; // service day, Asia/Almaty
+  required google.protobuf.Timestamp date = 2 [json_name = "date"]; // service day in the organization time zone
   // Shift to attach the routes to. Unset: the truck's shift for the day, or a
   // new NOT_APPROVED shift without a driver.
   optional uint64 driver_on_shift_id = 3 [json_name = "driver_on_shift_id"];

@@ -15,7 +15,7 @@ message ShiftPlan {
   required uint64 id = 1 [json_name = "id"];
   required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
   required uint64 driver_id = 3 [json_name = "driver_id"];
-  // Calendar date, "YYYY-MM-DD", in the platform business timezone (Asia/Almaty).
+  // Calendar date, "YYYY-MM-DD", in the organization time zone.
   required string plan_date = 4 [json_name = "plan_date"];
   required ShiftPlanType plan_type = 5 [json_name = "plan_type"];
   optional google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];
@@ -25,7 +25,7 @@ message ShiftPlan {
 message ShiftPlanCreate {
   required uint64 owner_organization_id = 1 [json_name = "owner_organization_id"];
   required uint64 driver_id = 2 [json_name = "driver_id"];
-  // "YYYY-MM-DD"; must be strictly after today in Asia/Almaty.
+  // "YYYY-MM-DD"; must be strictly after today in the organization time zone.
   required string plan_date = 3 [json_name = "plan_date"];
   // Sent explicitly rather than cycled server-side; omitted means DAY.
   optional ShiftPlanType plan_type = 4 [json_name = "plan_type"];

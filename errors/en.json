@@ -172,7 +172,7 @@
   "ERROR_CODE_DRIVER_PRICE_LIST_MONTH_CLOSED": "The price list for {{month}} is closed. The earliest month available is {{earliest}}",
   "ERROR_CODE_DRIVER_PRICE_LIST_APPEND_ONLY": "The price list for {{month}} has started and is append-only. Stand {{stand}}",
   "ERROR_CODE_DRIVER_PRICE_LIST_ALREADY_PRICED": "The price list for {{month}} is already priced. Stand {{stand}}",
-  "ERROR_CODE_DRIVER_PRICE_LIST_PRICE_OUT_OF_RANGE": "The derived price {{price}} KZT is out of range (max {{max}}) — check the rate and night premium",
+  "ERROR_CODE_DRIVER_PRICE_LIST_PRICE_OUT_OF_RANGE": "The derived price {{price}} is out of range (max {{max}}) — check the rate and night premium",
   "ERROR_CODE_RESOURCE_ACCESS_GRANT_ROLE_NOT_APPLICABLE": "Access level {{access_level}} is not available for {{resource}} on a {{organization_type}} organization",
   "ERROR_CODE_WHATSAPP_REPLY_WINDOW_CLOSED": "The client hasn't written for over 24 hours: WhatsApp doesn't allow sending them a message",
   "ERROR_CODE_WHATSAPP_MEDIA_TOO_LARGE": "The file is larger than WhatsApp allows ({{max}})",
