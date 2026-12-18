@@ -310,6 +310,10 @@ enum ErrorCode {
   ERROR_CODE_DELETE_IN_USE = 2501;
   ERROR_CODE_DELETE_WRONG_STATUS = 2502;
 
+  // search
+  ERROR_CODE_SEARCH_QUERY_TOO_LONG = 2601; // over {{max}} characters
+  ERROR_CODE_SEARCH_OVERLOADED = 2602; // too many searches at once or the search timed out; the client offers a retry
+
   // Client-side conditions. The backend never sends these; they live here so a
   // client has one registry of every error it can show. Expect them in the
   // go-backend reachability report as permanently unreachable.

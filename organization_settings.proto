@@ -59,6 +59,7 @@ message DisabledJobTypesUpdate {
 enum FeatureFlag {
   FEATURE_FLAG_UNDEFINED = 0;
   FEATURE_FLAG_JOB_MAP = 1; // «Карта заданий» on the jobs page
+  FEATURE_FLAG_SPOTLIGHT = 2; // universal search window (SearchService)
 }
 
 // Wrapped so an empty list stays present on update: absent = keep, empty = all off.
