@@ -43,9 +43,9 @@ enum SearchInterpretation {
 
 message SearchRequest {
   required uint64 organization_id = 1 [json_name = "organization_id"]; // the active organization
-  required string query = 2 [json_name = "query"]; // as typed, up to 128 characters
+  required string query = 2 [json_name = "query"]; // as typed; over 128 characters: ERROR_CODE_SEARCH_QUERY_TOO_LONG
   repeated SearchEntityType types = 3 [json_name = "types"]; // empty = every type the caller may see
-  optional uint32 limit_per_type = 4 [json_name = "limit_per_type"]; // default 4, at most 20
+  optional uint32 limit_per_type = 4 [json_name = "limit_per_type"]; // default 4; a larger value is read as 20
 }
 
 // One part of a hit's subtitle: ready text, or a key the client localizes.
@@ -120,7 +120,7 @@ message GetSearchPreviewResponse {
 // Re-reads stored hits ("Recent"). Deleted and no longer visible ones are left out.
 message ResolveSearchHitsRequest {
   required uint64 organization_id = 1 [json_name = "organization_id"];
-  repeated SearchHitRef refs = 2 [json_name = "refs"]; // up to 20
+  repeated SearchHitRef refs = 2 [json_name = "refs"]; // up to 20, more: ERROR_CODE_VALUE_TOO_LONG
 }
 
 message ResolveSearchHitsResponse {
@@ -137,14 +137,31 @@ enum SearchEventType {
   SEARCH_EVENT_TYPE_CLOSED_WITHOUT_ACTION = 6;
 }
 
+// What the selected row of the window was.
+enum SearchResultKind {
+  SEARCH_RESULT_KIND_UNDEFINED = 0;
+  SEARCH_RESULT_KIND_ENTITY = 1;
+  SEARCH_RESULT_KIND_COMMAND = 2;
+  SEARCH_RESULT_KIND_SCREEN = 3;
+  SEARCH_RESULT_KIND_RECENT = 4;
+}
+
+// How the window was opened.
+enum SearchOpenedVia {
+  SEARCH_OPENED_VIA_UNDEFINED = 0;
+  SEARCH_OPENED_VIA_HOTKEY = 1;
+  SEARCH_OPENED_VIA_SLASH = 2;
+  SEARCH_OPENED_VIA_BUTTON = 3;
+}
+
 message SearchEvent {
   required SearchEventType type = 1 [json_name = "type"];
   required string session_id = 2 [json_name = "session_id"]; // UUID of one opening of the window
   required int64 client_ts_ms = 3 [json_name = "client_ts_ms"];
   optional string query = 4 [json_name = "query"]; // only in RESULT_SELECTED, ZERO_RESULTS, CLOSED_WITHOUT_ACTION
   optional uint32 query_len = 5 [json_name = "query_len"];
-  optional string interpreted_as = 6 [json_name = "interpreted_as"];
-  optional string result_kind = 7 [json_name = "result_kind"]; // entity | command | screen | recent
+  optional SearchInterpretation interpreted_as = 6 [json_name = "interpreted_as"];
+  optional SearchResultKind result_kind = 7 [json_name = "result_kind"];
   optional SearchEntityType result_type = 8 [json_name = "result_type"];
   optional uint64 result_id = 9 [json_name = "result_id"];
   optional uint32 position = 10 [json_name = "position"]; // in the whole list, from 1
@@ -152,11 +169,11 @@ message SearchEvent {
   optional string command_id = 12 [json_name = "command_id"];
   optional uint32 latency_ms = 13 [json_name = "latency_ms"]; // server response as the client saw it
   optional uint32 results_total = 14 [json_name = "results_total"];
-  optional string opened_via = 15 [json_name = "opened_via"]; // hotkey | slash | button
+  optional SearchOpenedVia opened_via = 15 [json_name = "opened_via"];
   optional string route = 16 [json_name = "route"]; // route template, without ids
 }
 
 message TrackSearchEventsRequest {
   required uint64 organization_id = 1 [json_name = "organization_id"];
-  repeated SearchEvent events = 2 [json_name = "events"]; // up to 50
+  repeated SearchEvent events = 2 [json_name = "events"]; // up to 50, more: ERROR_CODE_VALUE_TOO_LONG
 }
