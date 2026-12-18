@@ -193,17 +193,20 @@ message VoipUsage {
 message VoipUsageRequest {
   // Admins may name a tenant; owners get their own organization's.
   optional uint64 voip_tenant_id = 1 [json_name = "voip_tenant_id"];
-  // Half-open window on call start; defaults to the current month.
+  // Half-open window [from, to) on call start, UTC. A missing bound
+  // defaults to that bound of the current month; to must be after from.
   optional google.protobuf.Timestamp from = 2 [json_name = "from"];
   optional google.protobuf.Timestamp to = 3 [json_name = "to"];
 }
 
 message VoipUsageList {
+  // One item per month with calls, oldest first.
   repeated VoipUsage items = 1 [json_name = "items"];
 }
 
 message VoipTopUpRequest {
   required uint64 voip_tenant_id = 1 [json_name = "voip_tenant_id"];
-  // Amount in the parent account's currency.
+  // Amount in the parent account's currency; must be a finite number above
+  // zero. A double because Voximplant takes and reports money as decimals.
   required double amount = 2 [json_name = "amount"];
 }
