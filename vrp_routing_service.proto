@@ -47,7 +47,7 @@ message SolveSingleVehicleRequest {
   // should pass it, or the plan is priced from midnight.
   //
   // With stops, go-backend defaults it to the shift's tw_start_at, else the
-  // earliest stop window start, else the start of date (Asia/Almaty).
+  // earliest stop window start, else the start of date (organization time zone).
   // Leaving early only adds waiting, so the default leans early.
   optional google.protobuf.Timestamp departure_at = 5 [json_name = "departure_at"];
   // Jobs to plan, including ones not created yet (container_group_id +
@@ -57,7 +57,7 @@ message SolveSingleVehicleRequest {
   // Plan without a shift (stops only, not job_ids): depot from the truck's
   // organization, no shift window. Ignored when driver_on_shift_id is set.
   optional uint64 truck_id = 7 [json_name = "truck_id"];
-  // Service day, Asia/Almaty. Picks container group stop windows; required with
+  // Service day in the organization time zone. Picks container group stop windows; required with
   // container group stops.
   optional google.protobuf.Timestamp date = 8 [json_name = "date"];
   // Where the vehicle really is (live GPS, or the stop the driver just picked).

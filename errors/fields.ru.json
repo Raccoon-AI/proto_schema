@@ -115,5 +115,9 @@
   "files": "Файлы",
   "closes_job": "Закрывает задание",
   "retries_pickup": "Повторная попытка",
-  "photos_required": "Фото обязательно"
+  "photos_required": "Фото обязательно",
+  "currency_code": "Валюта",
+  "timezone": "Часовой пояс",
+  "unit_system": "Система единиц",
+  "locale": "Язык и формат"
 }

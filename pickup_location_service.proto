@@ -119,7 +119,7 @@ message PickupLocationGroupListRequest {
 
 message PreviewPickupLocationGroupJobsRequest {
   required uint64 pickup_location_group_id = 1 [json_name = "pickup_location_group_id"];
-  required google.protobuf.Timestamp date = 2 [json_name = "date"]; // service day, Asia/Almaty
+  required google.protobuf.Timestamp date = 2 [json_name = "date"]; // service day in the organization time zone
   required uint64 owner_organization_id = 3 [json_name = "owner_organization_id"];
 }
 

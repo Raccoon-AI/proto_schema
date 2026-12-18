@@ -12,7 +12,7 @@ option go_package = "./pb";
 // JobMetric is defined in enums.proto.
 message DailyValue {
   optional string date = 1 [json_name = "date"]; // YYYY-MM-DD
-  optional uint64 value = 2 [json_name = "value"]; // revenue (whole tenge) or count, per metric
+  optional uint64 value = 2 [json_name = "value"]; // revenue (minor units of the organization currency) or count, per metric
 }
 
 // GetJobMetricSeries request. location_id applies only to ORDERED, driver_id only to
@@ -78,14 +78,14 @@ message JobDetailRow {
   optional string completed_on = 5 [json_name = "completed_on"]; // YYYY-MM-DD of COALESCE(fact_end_at, plan_end_at)
   optional string pickup_location = 6 [json_name = "pickup_location"];
   optional string receiver = 7 [json_name = "receiver"]; // service receiver org name
-  optional uint64 tariff = 8 [json_name = "tariff"]; // COALESCE(NULLIF(contract.tariff,0), pickup.tariff)
-  optional uint64 rent = 9 [json_name = "rent"]; // contract.rent_cost
-  // the job's revenue plus penalty
+  optional uint64 tariff = 8 [json_name = "tariff"]; // minor units; COALESCE(NULLIF(contract.tariff,0), pickup.tariff)
+  optional uint64 rent = 9 [json_name = "rent"]; // minor units; contract.rent_cost
+  // the job's revenue plus penalty, minor units
   optional uint64 total = 10 [json_name = "total"];
   optional JobType type = 11 [json_name = "type"];
   optional double netto_kg = 12 [json_name = "netto_kg"];
   optional double volume_m3 = 13 [json_name = "volume_m3"];
-  // Penalties of the job's incidents not waived (тенге); already in total. Unset: none.
+  // Penalties of the job's incidents not waived (minor units); already in total. Unset: none.
   optional uint64 penalty = 14 [json_name = "penalty"];
 }
 
@@ -346,7 +346,7 @@ message RouteDetailRow {
   optional uint64 jobs_total = 6 [json_name = "jobs_total"];
   optional uint64 jobs_completed = 7 [json_name = "jobs_completed"];
   optional double netto_kg = 8 [json_name = "netto_kg"];
-  optional uint64 reward = 9 [json_name = "reward"];
+  optional uint64 reward = 9 [json_name = "reward"]; // minor units
   optional uint64 duration_seconds = 10 [json_name = "duration_seconds"];
   optional RouteStatus status = 11 [json_name = "status"];
 }

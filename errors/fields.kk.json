@@ -115,5 +115,9 @@
   "files": "Файлдар",
   "closes_job": "Тапсырманы жабады",
   "retries_pickup": "Қайталау әрекеті",
-  "photos_required": "Фото міндетті"
+  "photos_required": "Фото міндетті",
+  "currency_code": "Валюта",
+  "timezone": "Уақыт белдеуі",
+  "unit_system": "Өлшем бірліктерінің жүйесі",
+  "locale": "Тіл және пішім"
 }
