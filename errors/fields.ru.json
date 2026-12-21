@@ -116,5 +116,5 @@
   "closes_job": "Закрывает задание",
   "retries_pickup": "Повторная попытка",
   "photos_required": "Фото обязательно",
-  "report_kind": "Тип отчёта"
+  "report_type": "Тип отчёта"
 }

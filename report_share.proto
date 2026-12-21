@@ -7,69 +7,69 @@ import "google/protobuf/timestamp.proto";
 
 option go_package = "./pb";
 
-// A report published as a link that opens without signing in; a new report adds a kind and a body.
-enum SharedReportKind {
-  SHARED_REPORT_KIND_UNDEFINED = 0;
+// A report published as a link that opens without signing in; a new report adds a type and a body.
+enum SharedReportType {
+  SHARED_REPORT_TYPE_UNDEFINED = 0;
   // Analytics «Реестр»: photos of each pickup.
-  SHARED_REPORT_KIND_PHOTO = 1;
+  SHARED_REPORT_TYPE_PHOTO = 1;
 }
 
 // Exactly one of pickup_location_id and service_receiver_id; a period of at most 366 days.
 message CreateReportShareRequest {
-  required uint64 service_provider_id = 1;
-  required SharedReportKind kind = 2;
-  optional uint64 pickup_location_id = 3;
-  optional uint64 service_receiver_id = 4;
-  required google.protobuf.Timestamp from = 5;
-  required google.protobuf.Timestamp to = 6;
+  required uint64 service_provider_id = 1 [json_name = "service_provider_id"];
+  required SharedReportType type = 2 [json_name = "type"];
+  optional uint64 pickup_location_id = 3 [json_name = "pickup_location_id"];
+  optional uint64 service_receiver_id = 4 [json_name = "service_receiver_id"];
+  required google.protobuf.Timestamp from = 5 [json_name = "from"];
+  required google.protobuf.Timestamp to = 6 [json_name = "to"];
 }
 
 message ReportShare {
-  required string token = 1;
-  required google.protobuf.Timestamp expires_at = 2;
+  required string token = 1 [json_name = "token"];
+  required google.protobuf.Timestamp expires_at = 2 [json_name = "expires_at"];
 }
 
 message GetSharedReportRequest {
-  required string token = 1;
+  required string token = 1 [json_name = "token"];
 }
 
 message SharedPhotoReportPhoto {
-  required FileUploadType type = 1;
-  required string url = 2;
-  optional google.protobuf.Timestamp taken_at = 3;
-  optional double lat = 4;
-  optional double lon = 5;
+  required FileUploadType type = 1 [json_name = "type"];
+  required string url = 2 [json_name = "url"];
+  optional google.protobuf.Timestamp taken_at = 3 [json_name = "taken_at"];
+  optional double lat = 4 [json_name = "lat"];
+  optional double lon = 5 [json_name = "lon"];
 }
 
 // Done pickups are dated by fact_end_at, missed ones by tw_start_at.
 message SharedPhotoReportJob {
-  required uint64 id = 1;
-  required JobStatus status = 2;
-  optional google.protobuf.Timestamp fact_end_at = 3;
-  optional google.protobuf.Timestamp tw_start_at = 4;
+  required uint64 id = 1 [json_name = "id"];
+  required JobStatus status = 2 [json_name = "status"];
+  optional google.protobuf.Timestamp fact_end_at = 3 [json_name = "fact_end_at"];
+  optional google.protobuf.Timestamp tw_start_at = 4 [json_name = "tw_start_at"];
   // Names the site in a customer link.
-  optional string pickup_location_name = 5;
-  optional string plate_number = 6;
-  repeated SharedPhotoReportPhoto photos = 9;
+  optional string pickup_location_name = 5 [json_name = "pickup_location_name"];
+  optional string plate_number = 6 [json_name = "plate_number"];
+  repeated SharedPhotoReportPhoto photos = 9 [json_name = "photos"];
   // 8 was driver_comment: it also holds the customer's own note for the driver.
   reserved 7, 8;
 }
 
 message SharedPhotoReport {
-  repeated SharedPhotoReportJob jobs = 1;
+  repeated SharedPhotoReportJob jobs = 1 [json_name = "jobs"];
   // Only the first 5000 pickups were returned.
-  optional bool truncated = 2;
+  optional bool truncated = 2 [json_name = "truncated"];
 }
 
 message SharedReport {
-  required SharedReportKind kind = 1;
-  required google.protobuf.Timestamp from = 2;
-  required google.protobuf.Timestamp to = 3;
-  required google.protobuf.Timestamp expires_at = 4;
-  required string service_provider_name = 5;
-  optional string pickup_location_name = 6;
-  optional string pickup_location_address = 7;
-  optional string service_receiver_name = 8;
+  required SharedReportType type = 1 [json_name = "type"];
+  required google.protobuf.Timestamp from = 2 [json_name = "from"];
+  required google.protobuf.Timestamp to = 3 [json_name = "to"];
+  required google.protobuf.Timestamp expires_at = 4 [json_name = "expires_at"];
+  required string service_provider_name = 5 [json_name = "service_provider_name"];
+  optional string pickup_location_name = 6 [json_name = "pickup_location_name"];
+  optional string pickup_location_address = 7 [json_name = "pickup_location_address"];
+  optional string service_receiver_name = 8 [json_name = "service_receiver_name"];
   oneof body {
     SharedPhotoReport photo = 9;
   }
