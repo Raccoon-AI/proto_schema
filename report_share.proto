@@ -47,8 +47,10 @@ message SharedPhotoReportJob {
   required JobStatus status = 2;
   optional google.protobuf.Timestamp fact_end_at = 3;
   optional google.protobuf.Timestamp tw_start_at = 4;
+  // Names the site in a customer link.
   optional string pickup_location_name = 5;
   optional string plate_number = 6;
+  // Only on a missed pickup, where it gives the reason.
   optional string driver_comment = 8;
   repeated SharedPhotoReportPhoto photos = 9;
   reserved 7;
