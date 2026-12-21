@@ -115,5 +115,9 @@
   "files": "Files",
   "closes_job": "Closes the job",
   "retries_pickup": "Second attempt",
-  "photos_required": "Photos required"
+  "photos_required": "Photos required",
+  "currency_code": "Currency",
+  "timezone": "Time zone",
+  "unit_system": "Unit system",
+  "locale": "Language and format"
 }

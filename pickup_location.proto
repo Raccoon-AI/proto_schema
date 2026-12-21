@@ -26,7 +26,7 @@ message PickupLocation {
   optional uint64 num_containers = 14 [json_name = "num_containers"]; // To be deprecated in favor of container_groups
   optional PickupLocationPriority priority = 15 [json_name = "priority"];
   optional string geo_group = 16 [json_name = "geo_group"];
-  optional uint64 tariff = 17 [json_name = "tariff"]; // To be deprecated in favor of contract.tariff_rate_by_job_type
+  optional uint64 tariff = 17 [json_name = "tariff"]; // minor units. To be deprecated in favor of contract.tariff_rate_by_job_type
   optional uint64 receiver_user_id = 18 [json_name = "receiver_user_id"];
   optional uint64 contract_id = 19 [json_name = "contract_id"]; // To be deprecated in favor of container_groups.contract_id
   optional string comment = 20 [json_name = "comment"];
@@ -126,7 +126,7 @@ message PickupLocationGroup {
   required uint64 owner_organization_id = 4 [json_name = "owner_organization_id"];
   optional uint64 default_truck_id = 5 [json_name = "default_truck_id"];
   repeated ContainerGroupJobTypeLink container_group_links = 6 [json_name = "container_group_links"];
-  optional string auto_generate_time = 7 [json_name = "auto_generate_time"]; // "HH:MM" Asia/Almaty, next day's jobs are generated then; unset = off
+  optional string auto_generate_time = 7 [json_name = "auto_generate_time"]; // "HH:MM" in the organization time zone, next day's jobs are generated then; unset = off
   // Distinct pickup locations of container_groups, without their own
   // container_groups. Set by GetPickupLocationGroupById only.
   repeated PickupLocation pickup_locations = 8 [json_name = "pickup_locations"];

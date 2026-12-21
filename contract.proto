@@ -25,7 +25,7 @@ message Contract {
   optional google.protobuf.Timestamp paid_at = 11 [json_name = "paid_at"];
   optional string contract_file_key = 12 [json_name = "contract_file_key"];
   optional ContractStatus status = 13 [json_name = "status"];
-  optional uint64 rent_cost = 15 [json_name = "rent_cost"];
+  optional uint64 rent_cost = 15 [json_name = "rent_cost"]; // minor units of the provider currency, per bunker
   // Read only: job type → amount, derived from tariffs on every save. Kept only for
   // the admin screens not yet moved to tariffs (order creation, customer onboarding);
   // the amount is per the row's unit, not always per m³. Drop once they read tariffs.
@@ -35,7 +35,7 @@ message Contract {
   // Set where the caller preloads TargetOrganization. On a BY_NORM contract this
   // is the client paying monthly_fee.
   optional Organization target_organization = 19 [json_name = "target_organization"];
-  // BY_NORM only: flat monthly charge. Not rent_cost, which is container rental.
+  // BY_NORM only: flat monthly charge, minor units. Not rent_cost, which is container rental.
   optional uint64 monthly_fee = 20 [json_name = "monthly_fee"];
   // One row per priced job type: the contract's prices.
   repeated ContractTariff tariffs = 21 [json_name = "tariffs"];
@@ -53,8 +53,8 @@ message Contract {
 // never is.
 message ContractTariff {
   optional JobType job_type = 1 [json_name = "job_type"];
-  // тенге per unit. Both required on a custom row; a card row takes the card's.
-  optional uint64 amount = 2 [json_name = "amount"];
+  // Minor units per unit. Both required on a custom row; a card row takes the card's.
+  optional uint64 amount = 2 [json_name = "amount"]; // minor units of the provider currency per unit
   optional BillingUnit unit = 3 [json_name = "unit"];
   optional uint64 tariff_card_id = 4 [json_name = "tariff_card_id"]; // unset = «Произвольный тариф»
   // Penalty rows only: any incident type but EXPIRED. The rows a contract carries are

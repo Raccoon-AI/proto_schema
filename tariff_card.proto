@@ -18,7 +18,7 @@ message TariffCard {
   required LocationStatus status = 4 [json_name = "status"];
   required TariffCardType type = 5 [json_name = "type"];
   optional JobType job_type = 6 [json_name = "job_type"]; // JOB only
-  required uint64 amount = 7 [json_name = "amount"]; // тенге per unit; RENT: per bunker
+  required uint64 amount = 7 [json_name = "amount"]; // minor units of the provider currency per unit; RENT: per bunker
   optional BillingUnit unit = 8 [json_name = "unit"]; // JOB; PENALTY: always INCIDENT
   optional DriverIncidentType incident_type = 9 [json_name = "incident_type"]; // PENALTY only
 

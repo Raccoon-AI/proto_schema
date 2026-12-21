@@ -176,7 +176,7 @@ message ContainerGroupSchedule {
   required JobType job_type = 3 [json_name = "job_type"];
   optional uint64 service_provider_id = 4 [json_name = "service_provider_id"]; // unset: the zone's first service provider, then the contract provider
   optional Organization service_provider = 5 [json_name = "service_provider"];
-  optional string valid_from = 6 [json_name = "valid_from"]; // YYYY-MM-DD, Asia/Almaty, inclusive; unset only on legacy rows
+  optional string valid_from = 6 [json_name = "valid_from"]; // YYYY-MM-DD in the organization time zone, inclusive; unset only on legacy rows
   optional string valid_to = 7 [json_name = "valid_to"];
   optional ScheduleRules rules = 8 [json_name = "rules"]; // unset on a legacy row
   optional string legacy_expr = 9 [json_name = "legacy_expr"]; // a pre-table cron string; read-only, never accepted on writes
