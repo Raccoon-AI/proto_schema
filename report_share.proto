@@ -2,13 +2,14 @@ syntax = "proto2";
 package raccoonai;
 
 import "enums.proto";
+import "client_service.proto";
 import "file_upload.proto";
+import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
-import "truck_service.proto";
 
 option go_package = "./pb";
 
-// A report published as a link that opens without signing in; a new report adds a type and a body.
+// A report published as a link that opens without signing in; a new report adds a type and its body field.
 enum SharedReportType {
   SHARED_REPORT_TYPE_UNDEFINED = 0;
   // Analytics «Реестр»: photos of each pickup.
@@ -23,11 +24,6 @@ message CreateReportShareRequest {
   optional uint64 service_receiver_id = 4 [json_name = "service_receiver_id"];
   required google.protobuf.Timestamp from = 5 [json_name = "from"];
   required google.protobuf.Timestamp to = 6 [json_name = "to"];
-}
-
-message ReportShare {
-  required string token = 1 [json_name = "token"];
-  required google.protobuf.Timestamp expires_at = 2 [json_name = "expires_at"];
 }
 
 message GetSharedReportRequest {
@@ -70,8 +66,6 @@ message SharedPhotoReportJob {
   optional uint64 pickup_location_id = 18 [json_name = "pickup_location_id"];
   optional uint64 service_receiver_id = 19 [json_name = "service_receiver_id"];
   optional string service_receiver_name = 20 [json_name = "service_receiver_name"];
-  // 8 was driver_comment: it also holds the customer's own note for the driver.
-  reserved 7, 8;
 }
 
 message SharedPhotoReport {
@@ -90,19 +84,23 @@ message SharedReport {
   optional string pickup_location_address = 7 [json_name = "pickup_location_address"];
   optional string service_receiver_name = 8 [json_name = "service_receiver_name"];
   optional string service_provider_bin = 10 [json_name = "service_provider_bin"];
-  oneof body {
-    SharedPhotoReport photo = 9;
-  }
+  // Set for SHARED_REPORT_TYPE_PHOTO.
+  optional SharedPhotoReport photo = 9 [json_name = "photo"];
+}
+
+// Only the path: no truck id or other internals on a public endpoint.
+message SharedReportTrack {
+  required google.protobuf.Struct geojson_feature = 1 [json_name = "geojson_feature"];
 }
 
 // Signed in.
 service ReportShareService {
-  rpc CreateReportShare(CreateReportShareRequest) returns (ReportShare) {}
+  rpc CreateReportShare(CreateReportShareRequest) returns (JobShareLink) {}
 }
 
 // No sign-in.
 service PublicReportShareService {
   rpc GetSharedReport(GetSharedReportRequest) returns (SharedReport) {}
   // The truck's GPS path around a done job of the shared report, for its map.
-  rpc GetSharedReportTrack(GetSharedReportTrackRequest) returns (TruckTravelPathResponse) {}
+  rpc GetSharedReportTrack(GetSharedReportTrackRequest) returns (SharedReportTrack) {}
 }
