@@ -1,8 +1,8 @@
 syntax = "proto2";
 package raccoonai;
 
-import "enums.proto";
 import "client_service.proto";
+import "enums.proto";
 import "file_upload.proto";
 import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
