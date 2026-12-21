@@ -115,5 +115,6 @@
   "files": "Files",
   "closes_job": "Closes the job",
   "retries_pickup": "Second attempt",
-  "photos_required": "Photos required"
+  "photos_required": "Photos required",
+  "report_kind": "Report type"
 }

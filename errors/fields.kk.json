@@ -115,5 +115,6 @@
   "files": "Файлдар",
   "closes_job": "Тапсырманы жабады",
   "retries_pickup": "Қайталау әрекеті",
-  "photos_required": "Фото міндетті"
+  "photos_required": "Фото міндетті",
+  "report_kind": "Есеп түрі"
 }
