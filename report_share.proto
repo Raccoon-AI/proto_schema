@@ -1,0 +1,85 @@
+syntax = "proto2";
+package raccoonai;
+
+import "enums.proto";
+import "file_upload.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "./pb";
+
+// A report published as a link that opens without signing in; a new report adds a kind and a body.
+enum SharedReportKind {
+  SHARED_REPORT_KIND_UNDEFINED = 0;
+  // Analytics «Реестр»: photos of each pickup.
+  SHARED_REPORT_KIND_PHOTO = 1;
+}
+
+// Exactly one of pickup_location_id and service_receiver_id; a period of at most 366 days.
+message CreateReportShareRequest {
+  required uint64 service_provider_id = 1;
+  required SharedReportKind kind = 2;
+  optional uint64 pickup_location_id = 3;
+  optional uint64 service_receiver_id = 4;
+  required google.protobuf.Timestamp from = 5;
+  required google.protobuf.Timestamp to = 6;
+}
+
+message ReportShare {
+  required string token = 1;
+  required google.protobuf.Timestamp expires_at = 2;
+}
+
+message GetSharedReportRequest {
+  required string token = 1;
+}
+
+message SharedPhotoReportPhoto {
+  required FileUploadType type = 1;
+  required string url = 2;
+  optional google.protobuf.Timestamp taken_at = 3;
+  optional double lat = 4;
+  optional double lon = 5;
+}
+
+// Done pickups are dated by fact_end_at, missed ones by tw_start_at.
+message SharedPhotoReportJob {
+  required uint64 id = 1;
+  required JobStatus status = 2;
+  optional google.protobuf.Timestamp fact_end_at = 3;
+  optional google.protobuf.Timestamp tw_start_at = 4;
+  optional string pickup_location_name = 5;
+  optional string plate_number = 6;
+  optional string driver_comment = 8;
+  repeated SharedPhotoReportPhoto photos = 9;
+  reserved 7;
+}
+
+message SharedPhotoReport {
+  repeated SharedPhotoReportJob jobs = 1;
+  // Only the first 5000 pickups were returned.
+  optional bool truncated = 2;
+}
+
+message SharedReport {
+  required SharedReportKind kind = 1;
+  required google.protobuf.Timestamp from = 2;
+  required google.protobuf.Timestamp to = 3;
+  required google.protobuf.Timestamp expires_at = 4;
+  required string service_provider_name = 5;
+  optional string pickup_location_name = 6;
+  optional string pickup_location_address = 7;
+  optional string service_receiver_name = 8;
+  oneof body {
+    SharedPhotoReport photo = 9;
+  }
+}
+
+// Signed in.
+service ReportShareService {
+  rpc CreateReportShare(CreateReportShareRequest) returns (ReportShare) {}
+}
+
+// No sign-in.
+service PublicReportShareService {
+  rpc GetSharedReport(GetSharedReportRequest) returns (SharedReport) {}
+}
