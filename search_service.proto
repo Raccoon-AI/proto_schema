@@ -7,10 +7,10 @@ import "search.proto";
 option go_package = "./pb";
 
 // Universal search (Spotlight) over trucks, drivers, clients, pickup locations,
-// jobs, orders, routes, shifts and route groups of one organization.
+// jobs, orders, routes, shifts, route groups and contracts of one organization.
 service SearchService {
   rpc Search(SearchRequest) returns (SearchResponse) {}
-  rpc GetSearchPreview(GetSearchPreviewRequest) returns (GetSearchPreviewResponse) {}
+  rpc ListSearchRelated(ListSearchRelatedRequest) returns (ListSearchRelatedResponse) {}
   rpc ResolveSearchHits(ResolveSearchHitsRequest) returns (ResolveSearchHitsResponse) {}
   rpc TrackSearchEvents(TrackSearchEventsRequest) returns (EmptyMessageResponse) {}
 }

@@ -1,9 +1,11 @@
 syntax = "proto2";
 package raccoonai;
 
+import "general.proto";
+
 option go_package = "./pb";
 
-// Universal search (Spotlight). The order of values is the order of groups in the window.
+// Universal search (Spotlight). The server orders the groups of a response; the order of values means nothing.
 enum SearchEntityType {
   SEARCH_ENTITY_TYPE_UNDEFINED = 0;
   SEARCH_ENTITY_TYPE_TRUCK = 1;
@@ -15,6 +17,7 @@ enum SearchEntityType {
   SEARCH_ENTITY_TYPE_ROUTE = 7;
   SEARCH_ENTITY_TYPE_SHIFT = 8; // driver_on_shift
   SEARCH_ENTITY_TYPE_ROUTE_GROUP = 9; // pickup_location_group
+  SEARCH_ENTITY_TYPE_CONTRACT = 10;
 }
 
 // How a hit matched, strongest first.
@@ -45,7 +48,7 @@ message SearchRequest {
   required uint64 organization_id = 1 [json_name = "organization_id"]; // the active organization
   required string query = 2 [json_name = "query"]; // as typed; over 128 characters: ERROR_CODE_SEARCH_QUERY_TOO_LONG
   repeated SearchEntityType types = 3 [json_name = "types"]; // empty = every type the caller may see
-  optional uint32 limit_per_type = 4 [json_name = "limit_per_type"]; // default 4; a larger value is read as 20
+  optional uint32 limit_per_type = 4 [json_name = "limit_per_type"]; // default 5; a larger value is read as 20
 }
 
 // One part of a hit's subtitle: ready text, or a key the client localizes.
@@ -64,13 +67,13 @@ message SearchHighlightRange {
 message SearchHit {
   required SearchEntityType type = 1 [json_name = "type"];
   required uint64 id = 2 [json_name = "id"]; // for an order, the id of its first job
-  required string title = 3 [json_name = "title"]; // plate, full name, name or number
+  required string title = 3 [json_name = "title"]; // plate, full name, name or number; the driver's name for a shift
   optional string title_extra = 4 [json_name = "title_extra"]; // make and model next to a plate
   repeated SearchSubtitlePart subtitle = 5 [json_name = "subtitle"];
-  optional string identifier = 6 [json_name = "identifier"]; // plate, BIN, order_number or id
+  optional string identifier = 6 [json_name = "identifier"]; // plate, BIN, order_number, deal number or id
   required SearchMatchKind match_kind = 7 [json_name = "match_kind"];
   repeated SearchHighlightRange title_highlights = 8 [json_name = "title_highlights"];
-  map<string, string> attrs = 9 [json_name = "attrs"]; // status, shift_id, route_id, order_number …
+  map<string, string> attrs = 9 [json_name = "attrs"]; // status, progress ("7/10" of a route), driver and crew of a truck, shift_id, route_id, order_number …
   required uint64 owner_organization_id = 10 [json_name = "owner_organization_id"]; // for the client's by-id requests
 }
 
@@ -81,7 +84,7 @@ message SearchGroup {
 }
 
 message SearchResponse {
-  repeated SearchGroup groups = 1 [json_name = "groups"]; // in enum order, empty groups are left out
+  repeated SearchGroup groups = 1 [json_name = "groups"]; // in the order of the window, empty groups are left out
   optional SearchHit best_match = 2 [json_name = "best_match"]; // an EXACT_ID or PREFIX_ID hit, one per response
   required SearchInterpretation interpreted_as = 3 [json_name = "interpreted_as"];
   optional string layout_corrected_query = 4 [json_name = "layout_corrected_query"]; // set when results were built for this string, not the typed one
@@ -93,28 +96,25 @@ message SearchHitRef {
   required uint64 id = 2 [json_name = "id"];
 }
 
-message GetSearchPreviewRequest {
+// One tab of the entities related to a hit: the routes of a truck, the jobs of a pickup location.
+message SearchRelatedTab {
+  required SearchEntityType type = 1 [json_name = "type"];
+  required uint32 total = 2 [json_name = "total"];
+}
+
+// The entities of one type related to an entity, newest first. Only those the caller may see.
+message ListSearchRelatedRequest {
   required uint64 organization_id = 1 [json_name = "organization_id"];
   required SearchHitRef ref = 2 [json_name = "ref"];
+  optional SearchEntityType type = 3 [json_name = "type"]; // the tab to list; unset = the first tab that has rows
+  optional ListFilter list_filter = 4 [json_name = "list_filter"]; // current_page and page_size only
 }
 
-message SearchPreviewStatus {
-  required string entity = 1 [json_name = "entity"]; // job | route | shift | truck | pickup_location
-  required string value = 2 [json_name = "value"]; // the entity's status enum value
-  optional string progress = 3 [json_name = "progress"]; // "7/10" for a route
-}
-
-message SearchPreviewAttribute {
-  required string key = 1 [json_name = "key"]; // depot | driver | route | shift | phone | bin …
-  required string value = 2 [json_name = "value"]; // "–" when empty
-  optional SearchHitRef link = 3 [json_name = "link"]; // the value links to another entity
-}
-
-message GetSearchPreviewResponse {
-  required SearchHit hit = 1 [json_name = "hit"]; // title and subtitle read from the source tables
-  optional SearchPreviewStatus status = 2 [json_name = "status"];
-  repeated SearchPreviewAttribute attributes = 3 [json_name = "attributes"]; // in display order
-  required string primary_action = 4 [json_name = "primary_action"]; // show_on_map | open_card | open_profile | open_job …
+message ListSearchRelatedResponse {
+  repeated SearchRelatedTab tabs = 1 [json_name = "tabs"]; // in display order, empty tabs are left out
+  optional SearchEntityType type = 2 [json_name = "type"]; // the tab that was listed; unset when there are no tabs
+  repeated SearchHit hits = 3 [json_name = "hits"]; // match_kind is UNDEFINED, there are no highlights
+  optional ListInfo list_info = 4 [json_name = "list_info"];
 }
 
 // Re-reads stored hits ("Recent"). Deleted and no longer visible ones are left out.
