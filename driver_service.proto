@@ -195,7 +195,8 @@ message RouteHistoryItem {
   // Unset when no job has the data.
   optional double plan_volume = 17 [json_name = "plan_volume"];
   // KZT of bonus on top of reward: the amounts of the route's AWARDED and
-  // NOT_APPLICABLE bonus items, shadow ones left out. Unset when it has none.
+  // NOT_APPLICABLE bonus items, shadow ones left out. Unset when no item is for
+  // pay (none, or all shadow); 0 when the paid ones earned nothing.
   optional uint64 bonus = 18 [json_name = "bonus"];
 }
 
