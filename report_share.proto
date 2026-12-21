@@ -4,6 +4,7 @@ package raccoonai;
 import "enums.proto";
 import "file_upload.proto";
 import "google/protobuf/timestamp.proto";
+import "truck_service.proto";
 
 option go_package = "./pb";
 
@@ -33,6 +34,11 @@ message GetSharedReportRequest {
   required string token = 1 [json_name = "token"];
 }
 
+message GetSharedReportTrackRequest {
+  required string token = 1 [json_name = "token"];
+  required uint64 job_id = 2 [json_name = "job_id"];
+}
+
 message SharedPhotoReportPhoto {
   required FileUploadType type = 1 [json_name = "type"];
   required string url = 2 [json_name = "url"];
@@ -51,6 +57,19 @@ message SharedPhotoReportJob {
   optional string pickup_location_name = 5 [json_name = "pickup_location_name"];
   optional string plate_number = 6 [json_name = "plate_number"];
   repeated SharedPhotoReportPhoto photos = 9 [json_name = "photos"];
+  optional JobType job_type = 10 [json_name = "job_type"];
+  optional uint64 route_id = 11 [json_name = "route_id"];
+  // The page is public: the first name's initial and the last name («Н. Абенов»).
+  optional string driver_name = 12 [json_name = "driver_name"];
+  optional string truck_model = 13 [json_name = "truck_model"];
+  optional TruckType truck_type = 14 [json_name = "truck_type"];
+  optional string container_type_name = 15 [json_name = "container_type_name"];
+  optional double container_volume = 16 [json_name = "container_volume"];
+  // Planned containers: the job's own count, else its container group's.
+  optional uint32 container_count = 17 [json_name = "container_count"];
+  optional uint64 pickup_location_id = 18 [json_name = "pickup_location_id"];
+  optional uint64 service_receiver_id = 19 [json_name = "service_receiver_id"];
+  optional string service_receiver_name = 20 [json_name = "service_receiver_name"];
   // 8 was driver_comment: it also holds the customer's own note for the driver.
   reserved 7, 8;
 }
@@ -70,6 +89,7 @@ message SharedReport {
   optional string pickup_location_name = 6 [json_name = "pickup_location_name"];
   optional string pickup_location_address = 7 [json_name = "pickup_location_address"];
   optional string service_receiver_name = 8 [json_name = "service_receiver_name"];
+  optional string service_provider_bin = 10 [json_name = "service_provider_bin"];
   oneof body {
     SharedPhotoReport photo = 9;
   }
@@ -83,4 +103,6 @@ service ReportShareService {
 // No sign-in.
 service PublicReportShareService {
   rpc GetSharedReport(GetSharedReportRequest) returns (SharedReport) {}
+  // The truck's GPS path around a done job of the shared report, for its map.
+  rpc GetSharedReportTrack(GetSharedReportTrackRequest) returns (TruckTravelPathResponse) {}
 }
