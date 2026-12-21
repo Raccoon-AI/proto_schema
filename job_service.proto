@@ -60,6 +60,9 @@ message JobListRequest {
   // Score ranges on the job's verdict, as in AiVerificationListRequest; a job
   // with no verdict, or with that score unset, does not match.
   repeated AiVerificationScoreFilter ai_score_filters = 24 [json_name = "ai_score_filters"];
+  // true → only jobs a schedule generated (schedule_id set); false → only requests (no schedule).
+  // Absent → no filtering. Servers before this field ignore it.
+  optional bool from_schedule = 25 [json_name = "from_schedule"];
 }
 
 message JobRequest {
