@@ -2,6 +2,7 @@ syntax = "proto2";
 package raccoonai;
 
 import "container.proto";
+import "driver_bonus.proto";
 import "driver_incident.proto";
 import "driver_on_shift.proto";
 import "driver_price_list.proto";
@@ -193,6 +194,9 @@ message RouteHistoryItem {
   // (the job's number, else its group's) times the group's container type volume.
   // Unset when no job has the data.
   optional double plan_volume = 17 [json_name = "plan_volume"];
+  // KZT of bonus on top of reward: the amounts of the route's AWARDED and
+  // NOT_APPLICABLE bonus items, shadow ones left out. Unset when it has none.
+  optional uint64 bonus = 18 [json_name = "bonus"];
 }
 
 message RouteHistoryItemList {
@@ -208,6 +212,10 @@ message HistoryRoute {
   required Route route = 1 [json_name = "route"];
   // The incidents reported on the route's jobs (job_id is set), the oldest first, without files.
   repeated DriverIncident incidents = 2 [json_name = "incidents"];
+  // The route's bonus items, shadow ones included, in criterion order.
+  repeated DriverBonusItem bonus_items = 3 [json_name = "bonus_items"];
+  // As RouteHistoryItem.bonus.
+  optional uint64 bonus = 4 [json_name = "bonus"];
 }
 
 service DriverService {

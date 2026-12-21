@@ -1,0 +1,64 @@
+syntax = "proto2";
+package raccoonai;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "./pb";
+
+// Driver bonus: a per-route bonus next to Route.reward. The ledger
+// (`driver_bonus_item`) holds one verdict per route (or job) and criterion.
+// vrp_solver's nightly job writes the AUTO items; a dispatcher's are MANUAL.
+
+// A criterion the generator introduces later maps to UNDEFINED until this
+// enum is extended.
+enum DriverBonusCriterion {
+  DRIVER_BONUS_CRITERION_UNDEFINED = 0;
+  // Start pressed when the truck left for the job.
+  DRIVER_BONUS_CRITERION_START_BUTTON = 1;
+  // Finish pressed when the route ended.
+  DRIVER_BONUS_CRITERION_FINISH_BUTTON = 2;
+  // The photos are usable evidence, the bunker number readable.
+  DRIVER_BONUS_CRITERION_PHOTO = 3;
+  // The typed bunker number is the one on the photo.
+  DRIVER_BONUS_CRITERION_PHOTO_MATCHING = 4;
+  // The loaded bunker is covered with the mesh.
+  DRIVER_BONUS_CRITERION_MESH = 5;
+  // No complaint about the driver on the route.
+  DRIVER_BONUS_CRITERION_COMPLAINTS = 6;
+}
+
+enum DriverBonusStatus {
+  DRIVER_BONUS_STATUS_UNDEFINED = 0;
+  // Not decided yet.
+  DRIVER_BONUS_STATUS_PENDING = 1;
+  DRIVER_BONUS_STATUS_AWARDED = 2;
+  DRIVER_BONUS_STATUS_DENIED = 3;
+  // Could not be checked, through no act of the driver.
+  DRIVER_BONUS_STATUS_NOT_APPLICABLE = 4;
+}
+
+enum DriverBonusSource {
+  DRIVER_BONUS_SOURCE_UNDEFINED = 0;
+  DRIVER_BONUS_SOURCE_AUTO = 1;
+  // Decided by a dispatcher; the nightly job leaves it alone.
+  DRIVER_BONUS_SOURCE_MANUAL = 2;
+}
+
+// One verdict: what a route (or one of its jobs) earned on one criterion.
+message DriverBonusItem {
+  required uint64 id = 1 [json_name = "id"];
+  required DriverBonusCriterion criterion = 2 [json_name = "criterion"];
+  required DriverBonusStatus status = 3 [json_name = "status"];
+  // KZT the item pays in its status: what an AWARDED item earned, what a
+  // PENDING one may earn, 0 for a DENIED one. A NOT_APPLICABLE item carries
+  // the amount only when the organization pays for it.
+  required uint64 amount_kzt = 4 [json_name = "amount_kzt"];
+  required DriverBonusSource source = 5 [json_name = "source"];
+  // Trial item: shown to the driver, never paid.
+  required bool shadow = 6 [json_name = "shadow"];
+  // Why it was denied or not checked.
+  optional string reason = 7 [json_name = "reason"];
+  // Set on an item about one job of the route.
+  optional uint64 job_id = 8 [json_name = "job_id"];
+  required google.protobuf.Timestamp updated_at = 9 [json_name = "updated_at"];
+}
