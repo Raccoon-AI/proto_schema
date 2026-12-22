@@ -47,7 +47,8 @@ enum DriverBonusSource {
 // One verdict: what a route (or one of its jobs) earned on one criterion.
 message DriverBonusItem {
   required uint64 id = 1 [json_name = "id"];
-  // criterion, status and source are always set; optional so an older client survives a new enum value.
+  // criterion, status and source are always set; optional so a proto2 reader survives a new enum value
+  // (the driver app also needs ignoreUnknownFields on its JSON transport).
   optional DriverBonusCriterion criterion = 2 [json_name = "criterion"];
   optional DriverBonusStatus status = 3 [json_name = "status"];
   // KZT the item pays in its status: what an AWARDED item earned, what a
