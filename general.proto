@@ -173,7 +173,7 @@ enum ErrorCode {
   // entity: 1000 route, 1100 job, 1200 driver_on_shift, 1300 truck,
   // 1400 contract, 1500 pickup_location, 1600 organization, 1700 user/driver,
   // 1800 shift_plan, 1900 contact, 2000 driver_price_list,
-  // 2100 resource_access_grant, 2600 voip. 9000+ is client-side only.
+  // 2100 resource_access_grant, 2600 voip, 2700 search. 9000+ is client-side only.
   // Append-only: never rename an entry, never reuse a number.
 
   // route
@@ -313,6 +313,10 @@ enum ErrorCode {
   // voip: Voximplant tenants and operators
   ERROR_CODE_VOIP_TENANT_INACTIVE = 2601;
   ERROR_CODE_VOIP_SEAT_LIMIT = 2602;
+
+  // search
+  ERROR_CODE_SEARCH_QUERY_TOO_LONG = 2701; // over {{max}} characters
+  ERROR_CODE_SEARCH_OVERLOADED = 2702; // too many searches at once or the search timed out; the client offers a retry
 
   // Client-side conditions. The backend never sends these; they live here so a
   // client has one registry of every error it can show. Expect them in the
