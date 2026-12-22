@@ -21,6 +21,8 @@ message TariffCard {
   required uint64 amount = 7 [json_name = "amount"]; // тенге per unit; RENT: per bunker
   optional BillingUnit unit = 8 [json_name = "unit"]; // JOB; PENALTY: always INCIDENT
   optional DriverIncidentType incident_type = 9 [json_name = "incident_type"]; // PENALTY only
+  // PENALTY of incident_type CUSTOM only: the custom incident type the card prices.
+  optional uint64 custom_driver_incident_type_id = 10 [json_name = "custom_driver_incident_type_id"];
 
   required google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];
   optional google.protobuf.Timestamp updated_at = 102 [json_name = "updated_at"];
@@ -36,6 +38,8 @@ message TariffCardCreate {
   optional BillingUnit unit = 6 [json_name = "unit"];
   // required for PENALTY (any incident type but EXPIRED), rejected for JOB and RENT
   optional DriverIncidentType incident_type = 7 [json_name = "incident_type"];
+  // required with incident_type CUSTOM (an active type of the owner's holding), rejected otherwise
+  optional uint64 custom_driver_incident_type_id = 8 [json_name = "custom_driver_incident_type_id"];
 }
 
 // Type never changes; unset fields are kept. status INACTIVE archives, ACTIVE restores.
@@ -48,6 +52,8 @@ message TariffCardUpdate {
   optional uint64 amount = 6 [json_name = "amount"];
   optional BillingUnit unit = 7 [json_name = "unit"]; // JOB only
   optional DriverIncidentType incident_type = 8 [json_name = "incident_type"]; // PENALTY only
+  // PENALTY of incident_type CUSTOM only; dropped by the backend when incident_type moves off CUSTOM.
+  optional uint64 custom_driver_incident_type_id = 9 [json_name = "custom_driver_incident_type_id"];
 }
 
 // Cards of the owners, oldest first; unset filters match all.
@@ -57,6 +63,7 @@ message TariffCardListRequest {
   optional TariffCardType type = 3 [json_name = "type"];
   optional JobType job_type = 4 [json_name = "job_type"];
   optional DriverIncidentType incident_type = 5 [json_name = "incident_type"];
+  optional uint64 custom_driver_incident_type_id = 6 [json_name = "custom_driver_incident_type_id"];
 }
 
 message TariffCardList {
