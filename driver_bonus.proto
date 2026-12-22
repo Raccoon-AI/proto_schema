@@ -47,13 +47,15 @@ enum DriverBonusSource {
 // One verdict: what a route (or one of its jobs) earned on one criterion.
 message DriverBonusItem {
   required uint64 id = 1 [json_name = "id"];
-  required DriverBonusCriterion criterion = 2 [json_name = "criterion"];
-  required DriverBonusStatus status = 3 [json_name = "status"];
+  // criterion, status and source are always set; optional so a proto2 reader survives a new enum value
+  // (the driver app also needs ignoreUnknownFields on its JSON transport).
+  optional DriverBonusCriterion criterion = 2 [json_name = "criterion"];
+  optional DriverBonusStatus status = 3 [json_name = "status"];
   // KZT the item pays in its status: what an AWARDED item earned, what a
   // PENDING one may earn, 0 for a DENIED one. A NOT_APPLICABLE item carries
   // the amount only when the organization pays for it.
   required uint64 amount_kzt = 4 [json_name = "amount_kzt"];
-  required DriverBonusSource source = 5 [json_name = "source"];
+  optional DriverBonusSource source = 5 [json_name = "source"];
   // Trial item: shown to the driver, never paid.
   required bool shadow = 6 [json_name = "shadow"];
   // Why it was denied or not checked.
