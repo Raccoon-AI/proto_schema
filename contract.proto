@@ -57,9 +57,12 @@ message ContractTariff {
   optional uint64 amount = 2 [json_name = "amount"];
   optional BillingUnit unit = 3 [json_name = "unit"];
   optional uint64 tariff_card_id = 4 [json_name = "tariff_card_id"]; // unset = «Произвольный тариф»
-  // Penalty rows only: any incident type but EXPIRED. The rows a contract carries are
-  // what its organization bills.
+  // Penalty rows only: any incident type but EXPIRED (CUSTOM with its type id below).
+  // The rows a contract carries are what its organization bills.
   optional DriverIncidentType incident_type = 5 [json_name = "incident_type"];
+  // Penalty rows of incident_type CUSTOM only (required there): the custom incident type the
+  // row prices, of the operator's holding. One row per custom type.
+  optional uint64 custom_driver_incident_type_id = 6 [json_name = "custom_driver_incident_type_id"];
 }
 
 // Wrapper so an update can tell "keep" (unset) from "clear" (set, no items).
