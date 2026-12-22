@@ -24,7 +24,7 @@ message SharedJobTravelPathRequest {
 }
 
 // No login. ClientService responses minus prices, contract, schedule, driver comment,
-// photos and the scale record; primary_contact is public on purpose.
+// photos and the scale record; primary_user is public on purpose.
 service PublicTrackingService {
   rpc GetSharedJob(SharedJobRequest) returns (Job) {}
   rpc GetSharedJobRoute(SharedJobRequest) returns (Route) {}

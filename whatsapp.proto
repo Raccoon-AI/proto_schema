@@ -1,7 +1,6 @@
 syntax = "proto2";
 package raccoonai;
 
-import "contact.proto";
 import "enums.proto";
 import "general.proto";
 import "google/protobuf/timestamp.proto";
@@ -13,7 +12,6 @@ message WhatsappMessage {
   required string direction = 2 [json_name = "direction"];
   required string body = 3 [json_name = "body"];
   optional string button_id = 4 [json_name = "button_id"];
-  optional Contact contact = 5 [json_name = "contact"];
   optional google.protobuf.Timestamp created_at = 6 [json_name = "created_at"];
   optional WhatsappMessageType kind = 7 [json_name = "kind"];
   // Set on a dispatcher's message only.
@@ -27,6 +25,8 @@ message WhatsappMessage {
   optional string media_url = 12 [json_name = "media_url"];
   // The file's name: a document's as the client named it, or as the dispatcher attached it.
   optional string media_file_name = 13 [json_name = "media_file_name"];
+  // The receiver user on the client side of the conversation.
+  optional UserRef client = 14 [json_name = "client"];
 }
 
 message WhatsappMessageList {
@@ -42,11 +42,12 @@ message WhatsappDialogue {
   required uint64 id = 1 [json_name = "id"];
   optional google.protobuf.Timestamp created_at = 2 [json_name = "created_at"];
   optional WhatsappDialogueStatus status = 3 [json_name = "status"];
-  optional Contact contact = 4 [json_name = "contact"];
   optional UserRef author = 5 [json_name = "author"];
   optional uint64 job_id = 6 [json_name = "job_id"];
   repeated CallCenterTag tags = 7 [json_name = "tags"];
   optional string note = 8 [json_name = "note"];
+  // The receiver user who wrote in.
+  optional UserRef client = 9 [json_name = "client"];
 }
 
 message WhatsappDialogueList {

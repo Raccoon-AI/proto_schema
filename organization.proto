@@ -1,7 +1,6 @@
 syntax = "proto2";
 package raccoonai;
 
-import "contact.proto";
 import "enums.proto";
 import "general.proto";
 import "google/protobuf/timestamp.proto";
@@ -16,12 +15,8 @@ message Organization {
   required OrganizationStatus status = 4 [json_name = "status"];
   optional uint64 bank_details_id = 5 [json_name = "bank_details_id"];
   optional string bin = 6 [json_name = "bin"];
-  // Deprecated: use primary_user_id; removed with the contact entity.
-  optional uint64 primary_contact_id = 7 [json_name = "primary_contact_id"];
   optional string jur_address = 8 [json_name = "jur_address"];
   optional string fact_address = 9 [json_name = "fact_address"];
-  // Deprecated: use primary_user.
-  optional Contact primary_contact = 10 [json_name = "primary_contact"];
   optional string director_full_name = 11 [json_name = "director_full_name"];
   optional uint64 parent_id = 12 [json_name = "parent_id"];
   optional Organization parent = 13 [json_name = "parent"];
@@ -74,8 +69,6 @@ message OrganizationUpdate {
   optional OrganizationStatus status = 3 [json_name = "status"];
   optional uint64 bank_details_id = 4 [json_name = "bank_details_id"];
   optional string bin = 5 [json_name = "bin"];
-  // Deprecated: use primary_user_id.
-  optional uint64 primary_contact_id = 6 [json_name = "primary_contact_id"];
   optional string jur_address = 7 [json_name = "jur_address"];
   optional string fact_address = 8 [json_name = "fact_address"];
   optional string director_full_name = 9 [json_name = "director_full_name"];

@@ -69,6 +69,7 @@ message Integration1CShiftRef {
   optional Integration1CTruckRef truck = 2 [json_name = "truck"];
 }
 
+// Filled from the organization's primary user.
 message Integration1CContactRef {
   optional string name = 1 [json_name = "name"];
   optional string phone = 2 [json_name = "phone"];
