@@ -1,0 +1,106 @@
+syntax = "proto2";
+package raccoonai;
+
+import "client_service.proto";
+import "enums.proto";
+import "file_upload.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "./pb";
+
+// A report published as a link that opens without signing in; a new report adds a type and its body field.
+enum SharedReportType {
+  SHARED_REPORT_TYPE_UNDEFINED = 0;
+  // Analytics «Реестр»: photos of each pickup.
+  SHARED_REPORT_TYPE_PHOTO = 1;
+}
+
+// Exactly one of pickup_location_id and service_receiver_id; a period of at most 366 days.
+message CreateReportShareRequest {
+  required uint64 service_provider_id = 1 [json_name = "service_provider_id"];
+  required SharedReportType type = 2 [json_name = "type"];
+  optional uint64 pickup_location_id = 3 [json_name = "pickup_location_id"];
+  optional uint64 service_receiver_id = 4 [json_name = "service_receiver_id"];
+  required google.protobuf.Timestamp from = 5 [json_name = "from"];
+  required google.protobuf.Timestamp to = 6 [json_name = "to"];
+}
+
+message GetSharedReportRequest {
+  required string token = 1 [json_name = "token"];
+}
+
+message GetSharedReportTrackRequest {
+  required string token = 1 [json_name = "token"];
+  required uint64 job_id = 2 [json_name = "job_id"];
+}
+
+message SharedPhotoReportPhoto {
+  required FileUploadType type = 1 [json_name = "type"];
+  required string url = 2 [json_name = "url"];
+  optional google.protobuf.Timestamp taken_at = 3 [json_name = "taken_at"];
+  optional double lat = 4 [json_name = "lat"];
+  optional double lon = 5 [json_name = "lon"];
+}
+
+// Done pickups are dated by fact_end_at, missed ones by tw_start_at.
+message SharedPhotoReportJob {
+  required uint64 id = 1 [json_name = "id"];
+  required JobStatus status = 2 [json_name = "status"];
+  optional google.protobuf.Timestamp fact_end_at = 3 [json_name = "fact_end_at"];
+  optional google.protobuf.Timestamp tw_start_at = 4 [json_name = "tw_start_at"];
+  // Names the site in a customer link.
+  optional string pickup_location_name = 5 [json_name = "pickup_location_name"];
+  optional string plate_number = 6 [json_name = "plate_number"];
+  repeated SharedPhotoReportPhoto photos = 9 [json_name = "photos"];
+  optional JobType job_type = 10 [json_name = "job_type"];
+  optional uint64 route_id = 11 [json_name = "route_id"];
+  // The page is public: the first name's initial and the last name («Н. Абенов»).
+  optional string driver_name = 12 [json_name = "driver_name"];
+  optional string truck_model = 13 [json_name = "truck_model"];
+  optional TruckType truck_type = 14 [json_name = "truck_type"];
+  optional string container_type_name = 15 [json_name = "container_type_name"];
+  optional double container_volume = 16 [json_name = "container_volume"];
+  // Planned containers: the job's own count, else its container group's.
+  optional uint32 container_count = 17 [json_name = "container_count"];
+  optional uint64 pickup_location_id = 18 [json_name = "pickup_location_id"];
+  optional uint64 service_receiver_id = 19 [json_name = "service_receiver_id"];
+  optional string service_receiver_name = 20 [json_name = "service_receiver_name"];
+}
+
+message SharedPhotoReport {
+  repeated SharedPhotoReportJob jobs = 1 [json_name = "jobs"];
+  // Only the first 5000 pickups were returned.
+  optional bool truncated = 2 [json_name = "truncated"];
+}
+
+message SharedReport {
+  required SharedReportType type = 1 [json_name = "type"];
+  required google.protobuf.Timestamp from = 2 [json_name = "from"];
+  required google.protobuf.Timestamp to = 3 [json_name = "to"];
+  required google.protobuf.Timestamp expires_at = 4 [json_name = "expires_at"];
+  required string service_provider_name = 5 [json_name = "service_provider_name"];
+  optional string pickup_location_name = 6 [json_name = "pickup_location_name"];
+  optional string pickup_location_address = 7 [json_name = "pickup_location_address"];
+  optional string service_receiver_name = 8 [json_name = "service_receiver_name"];
+  optional string service_provider_bin = 10 [json_name = "service_provider_bin"];
+  // Set for SHARED_REPORT_TYPE_PHOTO.
+  optional SharedPhotoReport photo = 9 [json_name = "photo"];
+}
+
+// Only the path: no truck id or other internals on a public endpoint.
+message SharedReportTrack {
+  required google.protobuf.Struct geojson_feature = 1 [json_name = "geojson_feature"];
+}
+
+// Signed in.
+service ReportShareService {
+  rpc CreateReportShare(CreateReportShareRequest) returns (JobShareLink) {}
+}
+
+// No sign-in.
+service PublicReportShareService {
+  rpc GetSharedReport(GetSharedReportRequest) returns (SharedReport) {}
+  // The truck's GPS path around a done job of the shared report, for its map.
+  rpc GetSharedReportTrack(GetSharedReportTrackRequest) returns (SharedReportTrack) {}
+}
