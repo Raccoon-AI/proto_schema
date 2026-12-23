@@ -63,6 +63,9 @@ message Route {
   optional uint64 expected_reward = 34 [json_name = "expected_reward"];
   // Declared consignment-note fact: fuel (ГСМ) used on the trip, in litres.
   optional double fuel_litres = 35 [json_name = "fuel_litres"];
+  // A dispatcher set the job order by hand: re-solves on route start and on an
+  // out-of-order pick keep it and only refresh the plan times.
+  optional bool manual_order = 36 [json_name = "manual_order"];
 
   required google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];
   optional google.protobuf.Timestamp updated_at = 102 [json_name = "updated_at"];
@@ -147,6 +150,7 @@ message RouteCreate {
   optional uint64 source_location_id = 13 [json_name = "source_location_id"];
   optional uint64 destination_location_id = 14 [json_name = "destination_location_id"];
   required RouteCategory route_category = 15 [json_name = "route_category"];
+  optional bool manual_order = 16 [json_name = "manual_order"]; // see Route.manual_order
 }
 
 message RouteUpdate {
@@ -170,6 +174,9 @@ message RouteUpdate {
   optional google.protobuf.Timestamp gps_start_at = 19 [json_name = "gps_start_at"];
   optional google.protobuf.Timestamp gps_end_at = 20 [json_name = "gps_end_at"]; // to be deprecated
   optional RouteCategory route_category = 21 [json_name = "route_category"]; // to be deprecated
+  // See Route.manual_order. true: job_ids are in the dispatcher's own order;
+  // false: in the solver's; unset: the mark stays as it was.
+  optional bool manual_order = 22 [json_name = "manual_order"];
 }
 
 message RouteCreateWithJobsRequest { // deprecate and move to route create once migration from old BE finishes
@@ -252,6 +259,7 @@ message RouteTrip {
   // In visit order; step_idx = index + 1. What a container group stop becomes
   // is up to the request carrying the trip.
   repeated JobStop stops = 3 [json_name = "stops"];
+  optional bool manual_order = 4 [json_name = "manual_order"]; // see Route.manual_order
 }
 
 // Routes from the stop list the dispatcher settled on. One transaction: jobs,
