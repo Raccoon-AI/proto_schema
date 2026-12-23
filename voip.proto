@@ -143,9 +143,11 @@ enum VoipNumberStatus {
 }
 
 enum VoipNumberKind {
+  // A backend that predates the field sends no kind: read it as SIP.
   VOIP_NUMBER_KIND_UNDEFINED = 0;
   VOIP_NUMBER_KIND_SIP = 1;
-  // WhatsApp Business number; it has no SIP fields.
+  // WhatsApp Business number, given in number; sip_username and sip_proxy are
+  // sent empty.
   VOIP_NUMBER_KIND_WHATSAPP = 2;
 }
 
