@@ -93,6 +93,9 @@ message VoipOperator {
   optional string display_name = 6 [json_name = "display_name"];
   required VoipOperatorRole role = 7 [json_name = "role"];
   required bool active = 8 [json_name = "active"];
+  // The user's own organization: the tenant's or one below it.
+  optional uint64 owner_organization_id = 9 [json_name = "owner_organization_id"];
+  optional string owner_organization_name = 10 [json_name = "owner_organization_name"];
   optional google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];
 }
 
@@ -139,19 +142,30 @@ enum VoipNumberStatus {
   VOIP_NUMBER_STATUS_UNBOUND = 3;
 }
 
+enum VoipNumberKind {
+  VOIP_NUMBER_KIND_UNDEFINED = 0;
+  VOIP_NUMBER_KIND_SIP = 1;
+  // WhatsApp Business number; it has no SIP fields.
+  VOIP_NUMBER_KIND_WHATSAPP = 2;
+}
+
 // VoipNumber is a SIP number bought by hand and bound to the tenant
 // application through a SIP registration. SIP credentials never leave the
 // backend.
 message VoipNumber {
+  // 0 for a number connected in Voximplant directly, not through AddNumber:
+  // it is listed, but cannot be removed here.
   required uint64 id = 1 [json_name = "id"];
   required uint64 voip_tenant_id = 2 [json_name = "voip_tenant_id"];
-  // E.164 without spaces, e.g. +77011234567.
+  // E.164 without spaces, e.g. +77011234567. Empty when Voximplant knows only
+  // the SIP username of the line.
   required string number = 3 [json_name = "number"];
   required string sip_username = 4 [json_name = "sip_username"];
   required string sip_proxy = 5 [json_name = "sip_proxy"];
   optional uint64 sip_registration_id = 6 [json_name = "sip_registration_id"];
   required VoipNumberStatus status = 7 [json_name = "status"];
   optional string last_error = 8 [json_name = "last_error"];
+  optional VoipNumberKind kind = 9 [json_name = "kind"];
   optional google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];
 }
 
