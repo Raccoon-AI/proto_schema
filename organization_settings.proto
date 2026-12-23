@@ -3,6 +3,7 @@ package raccoonai;
 
 import "audit_logs.proto";
 import "enums.proto";
+import "file_upload.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "./pb";
@@ -67,6 +68,61 @@ message FeatureFlags {
   repeated FeatureFlag flags = 1 [json_name = "flags"];
 }
 
+// A platform value a waybill cell prints for the shift.
+enum WaybillSource {
+  WAYBILL_SOURCE_UNDEFINED = 0;
+  WAYBILL_SOURCE_DATE = 1; // the shift's date, "dd.mm.yyyy"
+  WAYBILL_SOURCE_DATE_DAY = 2;
+  WAYBILL_SOURCE_DATE_MONTH = 3; // the month's name in the user's language
+  WAYBILL_SOURCE_DATE_YEAR = 4;
+  WAYBILL_SOURCE_DATE_SHORT = 5; // "dd.mm"
+  WAYBILL_SOURCE_NEXT_DATE = 6; // the day a shift that runs past midnight ends on, otherwise empty
+  WAYBILL_SOURCE_WORKING_SCHEDULE = 7; // shift_working_schedule
+  WAYBILL_SOURCE_ORGANIZATION_NAME = 8;
+  WAYBILL_SOURCE_CAR = 9; // the truck's type, model and plate number
+  WAYBILL_SOURCE_CAR_MODEL = 10; // the truck's model, or its type when the model is empty
+  WAYBILL_SOURCE_PLATE_NUMBER = 11;
+  WAYBILL_SOURCE_DRIVER = 12;
+  WAYBILL_SOURCE_TRAILER = 13;
+  WAYBILL_SOURCE_DEPARTURE_TEXT = 14; // shift_departure_text
+  WAYBILL_SOURCE_ARRIVAL_TEXT = 15; // shift_arrival_text
+  WAYBILL_SOURCE_DEPARTURE_HOUR = 16; // of the shift's planned start
+  WAYBILL_SOURCE_DEPARTURE_MINUTE = 17;
+}
+
+// One piece of text printed onto the pre-printed waybill form: a platform value (source)
+// or a fixed text, exactly one of the two. Positions are in cm from the sheet's top left corner.
+message WaybillCell {
+  required string id = 1 [json_name = "id"]; // unique within the template
+  optional WaybillSource source = 2 [json_name = "source"];
+  optional string text = 3 [json_name = "text"];
+  required double left_cm = 4 [json_name = "left_cm"];
+  required double top_cm = 5 [json_name = "top_cm"];
+  optional double width_cm = 6 [json_name = "width_cm"];
+  optional bool centered = 7 [json_name = "centered"]; // within width_cm
+  optional double font_size_pt = 8 [json_name = "font_size_pt"]; // absent = 12
+  optional bool clip = 9 [json_name = "clip"]; // cut the text off at width_cm
+}
+
+// The organization's waybill (путевой лист) layout, A4 landscape. A template without
+// cells prints the platform's standard form.
+message WaybillTemplate {
+  repeated WaybillCell cells = 1 [json_name = "cells"];
+  // Shift of the whole printout against the form: positive moves the text right / down.
+  optional double offset_x_cm = 2 [json_name = "offset_x_cm"];
+  optional double offset_y_cm = 3 [json_name = "offset_y_cm"];
+  optional bool nowrap = 4 [json_name = "nowrap"]; // keep every cell on one line
+  // Scan of the blank form the editor shows under the cells. Set by
+  // OrganizationService.UploadWaybillScan; ignored on UpdateSetting.
+  optional string scan_url = 5 [json_name = "scan_url"];
+}
+
+// Replaces the scan of the organization's waybill form: absent organization_id = the caller's own.
+message UploadWaybillScanRequest {
+  optional uint64 organization_id = 1 [json_name = "organization_id"];
+  required File file = 2 [json_name = "file"];
+}
+
 message OrganizationSettings {
   required uint64 id = 1 [json_name = "id"];
   optional string shift_departure_text = 3 [json_name = "shift_departure_text"];
@@ -85,6 +141,7 @@ message OrganizationSettings {
   optional DisabledJobTypes disabled_job_types = 17 [json_name = "disabled_job_types"];
   optional bool responsible_zone_enabled = 18 [json_name = "responsible_zone_enabled"]; // responsible zones apply to the organization and its subtree
   optional FeatureFlags feature_flags = 19 [json_name = "feature_flags"];
+  optional WaybillTemplate waybill_template = 20 [json_name = "waybill_template"];
 }
 
 message OrganizationSettingsCreate {
@@ -118,4 +175,5 @@ message OrganizationSettingsUpdate {
   optional DisposalSiteOrgIds disposal_site_org_ids = 13 [json_name = "disposal_site_org_ids"];
   optional bool responsible_zone_enabled = 15 [json_name = "responsible_zone_enabled"]; // admin only
   optional FeatureFlags feature_flags = 16 [json_name = "feature_flags"]; // admin only
+  optional WaybillTemplate waybill_template = 17 [json_name = "waybill_template"]; // absent = keep, no cells = back to the standard form
 }
