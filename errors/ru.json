@@ -139,6 +139,7 @@
   "ERROR_CODE_DRIVER_ON_SHIFT_TOO_SHORT": "Смена должна длиться не меньше {{minimum}}",
   "ERROR_CODE_DRIVER_ON_SHIFT_NOT_ACTIVATABLE": "Смену {{id}} нельзя начать: текущий статус {{status}}",
   "ERROR_CODE_DRIVER_ON_SHIFT_WINDOW_ENDED": "Смена {{id}} уже закончилась в {{end}}",
+  "ERROR_CODE_DRIVER_ON_SHIFT_PLAN_CONFLICT": "Смена {{shift}} ({{driver}}, {{start}} – {{end}}) уже занимает это время на машине {{truck}}",
   "ERROR_CODE_TRUCK_JOB_LIMIT": "Машина этого типа берёт не больше {{limit}} заявок",
   "ERROR_CODE_TRUCK_JOB_INCOMPATIBLE": "Машина {{truck}} не может выполнить заявку {{job}} типа {{job_type}}",
   "ERROR_CODE_TRUCK_NO_DEPOT": "У машины {{id}} не указан парк",

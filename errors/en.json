@@ -139,6 +139,7 @@
   "ERROR_CODE_DRIVER_ON_SHIFT_TOO_SHORT": "A shift must last at least {{minimum}}",
   "ERROR_CODE_DRIVER_ON_SHIFT_NOT_ACTIVATABLE": "Shift {{id}} cannot be activated: current status is {{status}}",
   "ERROR_CODE_DRIVER_ON_SHIFT_WINDOW_ENDED": "Shift {{id}} has already ended at {{end}}",
+  "ERROR_CODE_DRIVER_ON_SHIFT_PLAN_CONFLICT": "Shift {{shift}} ({{driver}}, {{start}} – {{end}}) already takes this time on truck {{truck}}",
   "ERROR_CODE_TRUCK_JOB_LIMIT": "This truck type takes at most {{limit}} jobs",
   "ERROR_CODE_TRUCK_JOB_INCOMPATIBLE": "Truck {{truck}} cannot serve job {{job}} of type {{job_type}}",
   "ERROR_CODE_TRUCK_NO_DEPOT": "Truck {{id}} has no depot",

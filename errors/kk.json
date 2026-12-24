@@ -139,6 +139,7 @@
   "ERROR_CODE_DRIVER_ON_SHIFT_TOO_SHORT": "Ауысым кемінде {{minimum}} болуы керек",
   "ERROR_CODE_DRIVER_ON_SHIFT_NOT_ACTIVATABLE": "{{id}} ауысымын бастау мүмкін емес: ағымдағы күйі {{status}}",
   "ERROR_CODE_DRIVER_ON_SHIFT_WINDOW_ENDED": "{{id}} ауысымы {{end}} уақытта аяқталып қойған",
+  "ERROR_CODE_DRIVER_ON_SHIFT_PLAN_CONFLICT": "{{shift}} ауысымы ({{driver}}, {{start}} – {{end}}) {{truck}} көлігінде бұл уақытты алып тұр",
   "ERROR_CODE_TRUCK_JOB_LIMIT": "Бұл көлік түрі ең көбі {{limit}} өтінім алады",
   "ERROR_CODE_TRUCK_JOB_INCOMPATIBLE": "{{truck}} көлігі {{job_type}} түріндегі {{job}} өтінімін орындай алмайды",
   "ERROR_CODE_TRUCK_NO_DEPOT": "{{id}} көлігінде парк көрсетілмеген",
