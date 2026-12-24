@@ -169,6 +169,7 @@ message RouteUpdate {
   optional bool is_pseudo = 14 [json_name = "is_pseudo"]; // to be deprecated
   optional double netto = 15 [json_name = "netto"]; // to be deprecated
   optional uint64 source_location_id = 16 [json_name = "source_location_id"]; // to be deprecated
+  // Unset leaves it, 0 clears it together with its coordinates: the route then ends at its last stop.
   optional uint64 destination_location_id = 17 [json_name = "destination_location_id"];
   optional uint64 current_step_idx = 18 [json_name = "current_step_idx"]; // to be deprecated
   optional google.protobuf.Timestamp gps_start_at = 19 [json_name = "gps_start_at"];
@@ -216,6 +217,10 @@ message RouteUpdateWithJobsRequest { // deprecate and move to route update once 
   required RouteUpdate route = 1 [json_name = "route"];
   repeated uint64 job_ids = 2 [json_name = "job_ids"];
   required uint64 owner_organization_id = 3 [json_name = "owner_organization_id"];
+  // The dispatcher confirmed the close: clearing the destination of a route
+  // whose jobs are all final ends it at once, and without this flag fails
+  // with ERROR_CODE_ROUTE_WILL_CLOSE.
+  optional bool allow_close = 4 [json_name = "allow_close"];
 }
 
 message RouteForceCompleteRequest {
