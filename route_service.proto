@@ -31,6 +31,10 @@ service RouteService {
   rpc ListRoutes(RouteListRequest) returns (RouteList) {}
   rpc GetRoute(RouteIdRequest) returns (Route) {}
   rpc ApproveRoute(RouteIdRequest) returns (Route) {}
+  // Re-solves the order of an IN_PROGRESS route's remaining stops from where the
+  // truck is now, inside their time windows, and saves it. Done and under-way
+  // jobs keep their place; Route.manual_order is cleared.
+  rpc OptimizeRemainingStops(RouteIdRequest) returns (Route) {}
   rpc MoveJobsBetweenRoutes(MoveJobsBetweenRoutesRequest) returns (RouteList) {}
   rpc ChangeRouteDriverOnShift(ChangeRouteDriverOnShiftRequest) returns (Route) {}
   rpc ListActiveTrucksWithRoutes(ActiveTruckListWithRoutesRequest) returns (ActiveTruckListWithRoutes) {}
