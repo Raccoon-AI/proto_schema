@@ -66,6 +66,9 @@ message Route {
   // A dispatcher set the job order by hand: re-solves on route start and on an
   // out-of-order pick keep it and only refresh the plan times.
   optional bool manual_order = 36 [json_name = "manual_order"];
+  // A dispatcher's "not before": the plan never starts the route earlier, only later
+  // when the truck is late.
+  optional google.protobuf.Timestamp scheduled_start_at = 37 [json_name = "scheduled_start_at"];
 
   required google.protobuf.Timestamp created_at = 101 [json_name = "created_at"];
   optional google.protobuf.Timestamp updated_at = 102 [json_name = "updated_at"];
@@ -237,6 +240,17 @@ message MoveJobsBetweenRoutesRequest {
   required uint64 destination_route_id = 2 [json_name = "destination_route_id"];
   repeated uint64 job_ids = 3 [json_name = "job_ids"];
   required uint64 owner_organization_id = 4 [json_name = "owner_organization_id"];
+}
+
+message MoveRouteRequest {
+  required uint64 route_id = 1 [json_name = "route_id"];
+  required uint64 owner_organization_id = 2 [json_name = "owner_organization_id"];
+  // The shift it goes to; may be its own.
+  required uint64 driver_on_shift_id = 3 [json_name = "driver_on_shift_id"];
+  // Unset: ahead of the shift's other unstarted routes.
+  optional uint64 after_route_id = 4 [json_name = "after_route_id"];
+  // See Route.scheduled_start_at. Unset clears it.
+  optional google.protobuf.Timestamp scheduled_start_at = 5 [json_name = "scheduled_start_at"];
 }
 
 message ChangeRouteDriverOnShiftRequest {
