@@ -230,6 +230,8 @@ enum ErrorCode {
   ERROR_CODE_DRIVER_ON_SHIFT_TOO_SHORT = 1211;
   ERROR_CODE_DRIVER_ON_SHIFT_NOT_ACTIVATABLE = 1212;
   ERROR_CODE_DRIVER_ON_SHIFT_WINDOW_ENDED = 1213;
+  // A planned shift starts together with another on its truck, or before the earlier one's planned routes end.
+  ERROR_CODE_DRIVER_ON_SHIFT_PLAN_CONFLICT = 1214;
 
   // truck
   ERROR_CODE_TRUCK_JOB_LIMIT = 1301;

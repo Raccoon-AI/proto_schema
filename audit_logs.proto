@@ -34,6 +34,9 @@ enum AuditLogType {
   // DriverIncidentType is carried in fields.incident_type.
   AUDIT_LOG_TYPE_TRUCK_SHIFT_INCIDENT_REPORTED = 153;
   AUDIT_LOG_TYPE_TRUCK_SHIFT_CANCELLED = 154;
+  // A planned shift's plan_end_at was cut to the start of a shift planned after it on the same truck;
+  // fields.trimmed_by_shift_id, old_plan_end_at, new_plan_end_at.
+  AUDIT_LOG_TYPE_TRUCK_SHIFT_PLAN_TRIMMED = 155;
 
   // 200 - 250 Job related events
   AUDIT_LOG_TYPE_JOB_CREATED = 201;
