@@ -136,7 +136,7 @@
   "ERROR_CODE_DRIVER_ON_SHIFT_NOT_ASSIGNABLE": "{{status}} күйіндегі {{id}} ауысымына бағыт тағайындауға болмайды",
   "ERROR_CODE_DRIVER_ON_SHIFT_NO_TRUCK": "{{id}} ауысымында көлік көрсетілмеген",
   "ERROR_CODE_DRIVER_ON_SHIFT_START_NOT_FUTURE": "Ауысым болашақта немесе ағымдағы сағатта басталуы керек",
-  "ERROR_CODE_DRIVER_ON_SHIFT_TOO_SHORT": "Ауысым кемінде {{minimum}} болуы керек",
+  "ERROR_CODE_DRIVER_ON_SHIFT_TOO_SHORT": "Ауысым кемінде {{minimum}} минут болуы керек",
   "ERROR_CODE_DRIVER_ON_SHIFT_NOT_ACTIVATABLE": "{{id}} ауысымын бастау мүмкін емес: ағымдағы күйі {{status}}",
   "ERROR_CODE_DRIVER_ON_SHIFT_WINDOW_ENDED": "{{id}} ауысымы {{end}} уақытта аяқталып қойған",
   "ERROR_CODE_DRIVER_ON_SHIFT_PLAN_CONFLICT": "{{shift}} ауысымы ({{driver}}, {{start}} – {{end}}) {{truck}} көлігінде бұл уақытты алып тұр",

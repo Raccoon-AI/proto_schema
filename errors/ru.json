@@ -136,7 +136,7 @@
   "ERROR_CODE_DRIVER_ON_SHIFT_NOT_ASSIGNABLE": "Смена {{id}} в статусе {{status}} не подходит для назначения маршрута",
   "ERROR_CODE_DRIVER_ON_SHIFT_NO_TRUCK": "У смены {{id}} не указана машина",
   "ERROR_CODE_DRIVER_ON_SHIFT_START_NOT_FUTURE": "Начало смены должно быть в будущем или в текущем часе",
-  "ERROR_CODE_DRIVER_ON_SHIFT_TOO_SHORT": "Смена должна длиться не меньше {{minimum}}",
+  "ERROR_CODE_DRIVER_ON_SHIFT_TOO_SHORT": "Смена должна длиться не меньше {{minimum}} мин",
   "ERROR_CODE_DRIVER_ON_SHIFT_NOT_ACTIVATABLE": "Смену {{id}} нельзя начать: текущий статус {{status}}",
   "ERROR_CODE_DRIVER_ON_SHIFT_WINDOW_ENDED": "Смена {{id}} уже закончилась в {{end}}",
   "ERROR_CODE_DRIVER_ON_SHIFT_PLAN_CONFLICT": "Смена {{shift}} ({{driver}}, {{start}} – {{end}}) уже занимает это время на машине {{truck}}",

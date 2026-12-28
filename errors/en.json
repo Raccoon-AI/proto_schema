@@ -136,7 +136,7 @@
   "ERROR_CODE_DRIVER_ON_SHIFT_NOT_ASSIGNABLE": "Shift {{id}} status {{status}} is not valid for route assignment",
   "ERROR_CODE_DRIVER_ON_SHIFT_NO_TRUCK": "Shift {{id}} has no truck set",
   "ERROR_CODE_DRIVER_ON_SHIFT_START_NOT_FUTURE": "The shift must start in the future or within the current hour",
-  "ERROR_CODE_DRIVER_ON_SHIFT_TOO_SHORT": "A shift must last at least {{minimum}}",
+  "ERROR_CODE_DRIVER_ON_SHIFT_TOO_SHORT": "A shift must last at least {{minimum}} min",
   "ERROR_CODE_DRIVER_ON_SHIFT_NOT_ACTIVATABLE": "Shift {{id}} cannot be activated: current status is {{status}}",
   "ERROR_CODE_DRIVER_ON_SHIFT_WINDOW_ENDED": "Shift {{id}} has already ended at {{end}}",
   "ERROR_CODE_DRIVER_ON_SHIFT_PLAN_CONFLICT": "Shift {{shift}} ({{driver}}, {{start}} – {{end}}) already takes this time on truck {{truck}}",
