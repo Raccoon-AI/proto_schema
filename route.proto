@@ -169,6 +169,7 @@ message RouteUpdate {
   optional bool is_pseudo = 14 [json_name = "is_pseudo"]; // to be deprecated
   optional double netto = 15 [json_name = "netto"]; // to be deprecated
   optional uint64 source_location_id = 16 [json_name = "source_location_id"]; // to be deprecated
+  // Unset leaves it, 0 clears it together with its coordinates: the route then ends at its last stop.
   optional uint64 destination_location_id = 17 [json_name = "destination_location_id"];
   optional uint64 current_step_idx = 18 [json_name = "current_step_idx"]; // to be deprecated
   optional google.protobuf.Timestamp gps_start_at = 19 [json_name = "gps_start_at"];
