@@ -154,6 +154,8 @@ message RouteCreate {
   optional uint64 destination_location_id = 14 [json_name = "destination_location_id"];
   required RouteCategory route_category = 15 [json_name = "route_category"];
   optional bool manual_order = 16 [json_name = "manual_order"]; // see Route.manual_order
+  // See Route.scheduled_start_at.
+  optional google.protobuf.Timestamp scheduled_start_at = 17 [json_name = "scheduled_start_at"];
 }
 
 message RouteUpdate {
