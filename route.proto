@@ -217,10 +217,6 @@ message RouteUpdateWithJobsRequest { // deprecate and move to route update once 
   required RouteUpdate route = 1 [json_name = "route"];
   repeated uint64 job_ids = 2 [json_name = "job_ids"];
   required uint64 owner_organization_id = 3 [json_name = "owner_organization_id"];
-  // The dispatcher confirmed the close: clearing the destination of a route
-  // whose jobs are all final ends it at once, and without this flag fails
-  // with ERROR_CODE_ROUTE_WILL_CLOSE.
-  optional bool allow_close = 4 [json_name = "allow_close"];
 }
 
 message RouteForceCompleteRequest {
