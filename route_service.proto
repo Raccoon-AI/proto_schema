@@ -36,6 +36,13 @@ service RouteService {
   // jobs keep their place; Route.manual_order is cleared.
   rpc OptimizeRemainingStops(RouteIdRequest) returns (Route) {}
   rpc MoveJobsBetweenRoutes(MoveJobsBetweenRoutesRequest) returns (RouteList) {}
+  // Puts an unstarted route after another one, on its own shift or on another of the
+  // same organization, in one transaction. Both shifts' unstarted routes then run one
+  // after another; a gap stays only before a route with a scheduled_start_at. Called
+  // back with the old place it restores the order, not gaps without a scheduled_start_at.
+  // ERROR_CODE_ROUTE_CHANGED: after_route_id isn't on the shift. Returns every route whose
+  // times changed.
+  rpc MoveRoute(MoveRouteRequest) returns (RouteList) {}
   rpc ChangeRouteDriverOnShift(ChangeRouteDriverOnShiftRequest) returns (Route) {}
   rpc ListActiveTrucksWithRoutes(ActiveTruckListWithRoutesRequest) returns (ActiveTruckListWithRoutes) {}
   rpc CalculateRouteWaypoints(RouteWaypointsIn) returns (RouteWaypointsOut) {}
