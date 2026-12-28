@@ -249,7 +249,7 @@ message MoveRouteRequest {
   required uint64 driver_on_shift_id = 3 [json_name = "driver_on_shift_id"];
   // Unset: ahead of the shift's other unstarted routes.
   optional uint64 after_route_id = 4 [json_name = "after_route_id"];
-  // See Route.scheduled_start_at. Unset clears it.
+  // See Route.scheduled_start_at. Unset clears it: send the route's own to keep it.
   optional google.protobuf.Timestamp scheduled_start_at = 5 [json_name = "scheduled_start_at"];
 }
 
