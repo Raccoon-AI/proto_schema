@@ -106,7 +106,7 @@ service OrganizationService {
   rpc UpdateSetting(OrganizationSettingsUpdate) returns (OrganizationSettings) {}
   // Replaces the organization's disabled job types.
   rpc UpdateDisabledJobTypes(DisabledJobTypesUpdate) returns (OrganizationSettings) {}
-  // Stores the scan of the organization's waybill form in waybill_template.scan_url.
+  // Stores the scan of a waybill form in the scan_url of one of waybill_templates.
   rpc UploadWaybillScan(UploadWaybillScanRequest) returns (OrganizationSettings) {}
 
   // can be used by service providers
