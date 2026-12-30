@@ -41,6 +41,9 @@ message FileUpload {
   // it is confirmed. Unset when the photo records no event.
   optional uint64 container_id = 13 [json_name = "container_id"];
   optional bool container_confirmed = 14 [json_name = "container_confirmed"];
+  // When the photo was taken by the device clock, corrected for skew. Unset when
+  // unknown (uploads before the app sent it): show created_at, the upload time.
+  optional google.protobuf.Timestamp captured_at = 15 [json_name = "captured_at"];
 }
 
 message FileUploadCreate {
