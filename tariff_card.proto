@@ -19,6 +19,8 @@ message TariffCard {
   required TariffCardType type = 5 [json_name = "type"];
   optional JobType job_type = 6 [json_name = "job_type"]; // JOB only
   required uint64 amount = 7 [json_name = "amount"]; // тенге per unit; RENT: per bunker
+  // amount with up to 4 decimals, in the same unit. Use it while it rounds to amount; else amount is newer.
+  optional double amount_exact = 11 [json_name = "amount_exact"];
   optional BillingUnit unit = 8 [json_name = "unit"]; // JOB; PENALTY: always INCIDENT
   optional DriverIncidentType incident_type = 9 [json_name = "incident_type"]; // PENALTY only
   // PENALTY of incident_type CUSTOM only: the custom incident type the card prices.
@@ -34,6 +36,8 @@ message TariffCardCreate {
   required TariffCardType type = 3 [json_name = "type"];
   optional JobType job_type = 4 [json_name = "job_type"]; // required for JOB, rejected for RENT
   required uint64 amount = 5 [json_name = "amount"];
+  // amount with up to 4 decimals, in the same unit. Use it while it rounds to amount; else amount is newer.
+  optional double amount_exact = 9 [json_name = "amount_exact"];
   // required for JOB, rejected for RENT; PENALTY: INCIDENT, set by the backend when unset
   optional BillingUnit unit = 6 [json_name = "unit"];
   // required for PENALTY (any incident type but EXPIRED), rejected for JOB and RENT
@@ -50,6 +54,8 @@ message TariffCardUpdate {
   optional LocationStatus status = 4 [json_name = "status"];
   optional JobType job_type = 5 [json_name = "job_type"]; // JOB only
   optional uint64 amount = 6 [json_name = "amount"];
+  // amount with up to 4 decimals, in the same unit. Use it while it rounds to amount; else amount is newer.
+  optional double amount_exact = 10 [json_name = "amount_exact"];
   optional BillingUnit unit = 7 [json_name = "unit"]; // JOB only
   optional DriverIncidentType incident_type = 8 [json_name = "incident_type"]; // PENALTY only
   // PENALTY of incident_type CUSTOM only; dropped by the backend when incident_type moves off CUSTOM.

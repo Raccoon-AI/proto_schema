@@ -104,7 +104,11 @@ message Integration1CJob {
   required google.protobuf.Timestamp updated_at = 18 [json_name = "updated_at"];
   // The contract price job_tariff comes from: tenge per job_tariff_unit.
   optional uint64 job_tariff_rate = 19 [json_name = "job_tariff_rate"];
+  // job_tariff_rate with up to 4 decimals, in the same unit. Use it while it rounds to job_tariff_rate; else job_tariff_rate is newer.
+  optional double job_tariff_rate_exact = 31 [json_name = "job_tariff_rate_exact"];
   optional BillingUnit job_tariff_unit = 30 [json_name = "job_tariff_unit"];
+  // The typed final cost with up to 4 decimals; absent when job_tariff_unit is set, where job_tariff is a computed total.
+  optional double job_tariff_exact = 32 [json_name = "job_tariff_exact"];
   // 20-29: billing state, for a later release. Today 1C reads it through
   // ListAccountingDocuments with job_ids.
   reserved 20 to 29;
@@ -179,6 +183,8 @@ message Integration1CContract {
   optional google.protobuf.Struct tariff_rate_by_job_type = 10 [json_name = "tariff_rate_by_job_type"];
   // CONTRACT_TYPE_BY_NORM only: flat monthly charge, tenge.
   optional uint64 monthly_fee = 11 [json_name = "monthly_fee"];
+  // monthly_fee with up to 4 decimals, in the same unit. Use it while it rounds to monthly_fee; else monthly_fee is newer.
+  optional double monthly_fee_exact = 30 [json_name = "monthly_fee_exact"];
   required google.protobuf.Timestamp updated_at = 13 [json_name = "updated_at"];
   // The 1C reference set through SetEntityLinks; absent until linked.
   optional string external_ref = 20 [json_name = "external_ref"];

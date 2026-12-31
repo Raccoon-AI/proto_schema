@@ -80,12 +80,16 @@ message Job {
   optional double service_end_photo_lat = 28 [json_name = "service_end_photo_lat"]; // To be deprecated in favor of file_reports with type SERVICE_END_PHOTO
   optional double service_end_photo_lon = 29 [json_name = "service_end_photo_lon"]; // To be deprecated in favor of file_reports with type SERVICE_END_PHOTO
   optional uint64 job_tariff = 31 [json_name = "job_tariff"];
+  // job_tariff with up to 4 decimals, in the same unit. Use it while it rounds to job_tariff; else job_tariff is newer.
+  optional double job_tariff_exact = 68 [json_name = "job_tariff_exact"];
   // What job_tariff is charged per, copied from the contract when the job was
   // priced from it. Unset: job_tariff is the job's whole price (jobs before units).
   optional BillingUnit job_tariff_unit = 61 [json_name = "job_tariff_unit"];
   // Penalties of the job's incidents not waived (тенге), apart from job_tariff: the
   // registry's «Итого» adds them. Unset: none. Read-only.
   optional uint64 penalty_amount = 66 [json_name = "penalty_amount"];
+  // penalty_amount with up to 4 decimals, in the same unit. Use it while it rounds to penalty_amount; else penalty_amount is newer.
+  optional double penalty_amount_exact = 69 [json_name = "penalty_amount_exact"];
   optional bool is_pseudo = 32 [json_name = "is_pseudo"];
   optional google.protobuf.Timestamp gps_start_at = 33 [json_name = "gps_start_at"];
   optional google.protobuf.Timestamp gps_end_at = 34 [json_name = "gps_end_at"];
@@ -155,6 +159,8 @@ message JobCreate {
   optional google.protobuf.Timestamp plan_end_at = 14 [json_name = "plan_end_at"];
   required JobType type = 15 [json_name = "type"];
   optional uint64 job_tariff = 16 [json_name = "job_tariff"];
+  // job_tariff with up to 4 decimals, in the same unit. Use it while it rounds to job_tariff; else job_tariff is newer.
+  optional double job_tariff_exact = 26 [json_name = "job_tariff_exact"];
   optional bool is_pseudo = 17 [json_name = "is_pseudo"];
   optional bool visible_to_ai = 18 [json_name = "visible_to_ai"];
   required JobCategory job_category = 19 [json_name = "job_category"];
@@ -192,6 +198,8 @@ message JobUpdate {
   optional double service_end_photo_lat = 22 [json_name = "service_end_photo_lat"]; // To be deprecated
   optional double service_end_photo_lon = 23 [json_name = "service_end_photo_lon"]; // To be deprecated
   optional uint64 job_tariff = 25 [json_name = "job_tariff"];
+  // job_tariff with up to 4 decimals, in the same unit. Use it while it rounds to job_tariff; else job_tariff is newer.
+  optional double job_tariff_exact = 38 [json_name = "job_tariff_exact"];
   optional bool is_pseudo = 26 [json_name = "is_pseudo"];
   optional google.protobuf.Timestamp gps_start_at = 28 [json_name = "gps_start_at"];
   optional google.protobuf.Timestamp gps_end_at = 29 [json_name = "gps_end_at"];
