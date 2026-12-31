@@ -72,6 +72,8 @@ message DriverIncident {
   // The penalty billed to the client, in тенге, priced from the job's contract when
   // the incident was recorded (later contract edits don't change it). Unset: not billed.
   optional uint64 penalty_amount = 17 [json_name = "penalty_amount"];
+  // penalty_amount with up to 4 decimals, in the same unit. Use it while it rounds to penalty_amount; else penalty_amount is newer.
+  optional double penalty_amount_exact = 21 [json_name = "penalty_amount_exact"];
   // Set once a dispatcher waived the penalty («Штраф снят»); the amount stays for the record.
   optional google.protobuf.Timestamp penalty_waived_at = 18 [json_name = "penalty_waived_at"];
   optional string penalty_waive_reason = 19 [json_name = "penalty_waive_reason"];
